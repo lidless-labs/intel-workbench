@@ -24,7 +24,6 @@ describe('ATT&CK dataset', () => {
 
     expect(markup).toContain(`href="${techniqueUrl(revokedId)}"`);
     expect(markup).toContain(revokedId);
-    expect(JSON.stringify({ attackTechniques: [revokedId] })).toContain(revokedId);
     expect(formatAttackMarkdown([revokedId])).toContain(revokedId);
   });
 });
