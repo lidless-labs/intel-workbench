@@ -411,7 +411,7 @@ export function DocsPage() {
             {[
               {
                 q: 'Where is my data stored?',
-                a: 'Project data is stored in your browser\'s localStorage under "intel-workbench-projects", IOC extraction state under "intel-workbench-ioc", and Diamond Model events under "intel-workbench-diamond". Nothing is sent to an application server. Clearing browser data will erase this state. Use Export to back up project data.',
+                a: 'Project data is stored in your browser\'s localStorage under "intel-workbench-projects", IOC extraction state under "intel-workbench-ioc", Diamond Model events under "intel-workbench-diamond", and the first-visit tour flag under "intel-workbench-tour-complete". Nothing is sent to an application server. Clearing browser data will erase this state. Use Export to back up project data.',
               },
               {
                 q: 'Can I share projects with teammates?',
