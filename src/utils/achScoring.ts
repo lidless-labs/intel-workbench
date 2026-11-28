@@ -121,6 +121,60 @@ export function getNormalizedScores(
   return normalized;
 }
 
+export interface DiagnosticityResult {
+  evidenceId: string;
+  distinctRatings: number;
+  nonDiagnostic: boolean;
+}
+
+/** Describe how many different explicit ratings each evidence item received. */
+export function getDiagnosticity(matrix: ACHMatrix): DiagnosticityResult[] {
+  if (matrix.hypotheses.length < 2) return [];
+  return matrix.evidence.map((evidence) => {
+    const rated = matrix.hypotheses
+      .map((hypothesis) => matrix.ratings[evidence.id]?.[hypothesis.id])
+      .filter((rating): rating is ConsistencyRating => rating !== undefined && rating !== 'NA');
+    const ratings = new Set(rated);
+    return {
+      evidenceId: evidence.id,
+      distinctRatings: ratings.size,
+      nonDiagnostic: rated.length >= 2 && ratings.size === 1,
+    };
+  });
+}
+
+export interface SensitivityResult {
+  criticalEvidenceIds: string[];
+  margin: number | null;
+}
+
+function getLeadingHypothesisIds(matrix: ACHMatrix): Set<string> {
+  const scores = calculateAllScores(matrix);
+  const bestScore = Math.min(...Object.values(scores));
+  return new Set(Object.entries(scores).filter(([, score]) => score === bestScore).map(([id]) => id));
+}
+
+function sameSet<T>(left: Set<T>, right: Set<T>): boolean {
+  return left.size === right.size && [...left].every((item) => right.has(item));
+}
+
+/** Return items whose removal changes the set of leading hypotheses and the top-score gap. */
+export function getSensitivity(matrix: ACHMatrix): SensitivityResult {
+  if (matrix.hypotheses.length < 2) return { criticalEvidenceIds: [], margin: null };
+
+  const ranked = Object.entries(calculateAllScores(matrix)).sort((a, b) => a[1] - b[1]);
+  const margin = ranked[1][1] - ranked[0][1];
+  const leadingIds = getLeadingHypothesisIds(matrix);
+  const criticalEvidenceIds = matrix.evidence.flatMap((evidence) => {
+    const withoutEvidence: ACHMatrix = {
+      ...matrix,
+      evidence: matrix.evidence.filter((item) => item.id !== evidence.id),
+    };
+    return sameSet(getLeadingHypothesisIds(withoutEvidence), leadingIds) ? [] : [evidence.id];
+  });
+  return { criticalEvidenceIds, margin };
+}
+
 /**
  * Get the rating label for display.
  */

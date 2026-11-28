@@ -301,6 +301,14 @@ export function DocsPage() {
             <strong style={{ color: theme.text }}>preferred hypothesis</strong> — it has the best
             fit with the available evidence.
           </p>
+          <p className="text-sm leading-relaxed mt-3" style={{ color: theme.textMuted }}>
+            <strong style={{ color: theme.text }}>Diagnosticity</strong> flags evidence with the
+            same real rating across at least two hypotheses, ignoring N/A and unrated cells.
+            <strong style={{ color: theme.text }}> Sensitivity</strong> removes each evidence item
+            in turn and flags items whose removal changes the set of leading hypotheses. The matrix
+            shows the score margin between the two leaders, or identifies a tie. Markdown exports
+            include these checks.
+          </p>
         </>
       ),
     },

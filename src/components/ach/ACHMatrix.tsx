@@ -16,6 +16,8 @@ import {
   getNormalizedScores,
   cycleRating,
   getRatingLabel,
+  getDiagnosticity,
+  getSensitivity,
 } from '../../utils/achScoring';
 import { ACHScoreBar } from './ACHScoreBar';
 import { ProbabilityBandPicker } from './ProbabilityBandPicker';
@@ -120,6 +122,14 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
   const preferredId = useMemo(
     () => findPreferredHypothesis(matrix),
     [matrix.ratings, matrix.evidence, matrix.hypotheses]
+  );
+  const diagnosticity = useMemo(
+    () => getDiagnosticity(matrix),
+    [matrix.ratings, matrix.evidence, matrix.hypotheses],
+  );
+  const sensitivity = useMemo(
+    () => getSensitivity(matrix),
+    [matrix.ratings, matrix.evidence, matrix.hypotheses],
   );
 
   const handleCycleRating = useCallback(
@@ -261,6 +271,12 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
               Preferred: {matrix.hypotheses.find((h) => h.id === preferredId)?.name}
             </span>
           </div>
+        )}
+        {sensitivity.margin !== null && (
+          <span className="text-xs font-mono" style={{ color: 'var(--iw-text-muted)' }}
+            aria-label={`Score margin between the two leading hypotheses: ${sensitivity.margin}`}>
+            {sensitivity.margin === 0 ? 'Tie, margin 0' : `Top score margin: ${sensitivity.margin}`}
+          </span>
         )}
       </div>
 
@@ -441,7 +457,10 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
             </tr>
           </thead>
           <tbody>
-            {matrix.evidence.map((e, idx) => (
+            {matrix.evidence.map((e, idx) => {
+              const isNonDiagnostic = diagnosticity.find((item) => item.evidenceId === e.id)?.nonDiagnostic ?? false;
+              const isCritical = sensitivity.criticalEvidenceIds.includes(e.id);
+              return (
               <tr
                 key={e.id}
                 className={`${
@@ -495,6 +514,50 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
                         </p>
                       )}
                       <p className="text-xxs font-mono mt-1" style={{color: "var(--iw-text-muted)"}}>{e.source}</p>
+                      {(isNonDiagnostic || isCritical) && (
+                        <div className="flex flex-wrap gap-1 mt-1" role="group" aria-label={`Evidence checks for ${e.description}`}>
+                          {isNonDiagnostic && (
+                            <span className="relative">
+                              <button type="button" className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-xxs text-amber-400 focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                aria-describedby={`non-diagnostic-${e.id}`}
+                                onFocus={() => setShowTooltip(`non-diagnostic-${e.id}`)}
+                                onBlur={() => setShowTooltip(null)}
+                                onKeyDown={(ev) => { if (ev.key === 'Escape') setShowTooltip(null); }}
+                                onMouseEnter={() => setShowTooltip(`non-diagnostic-${e.id}`)}
+                                onMouseLeave={() => setShowTooltip(null)}>
+                                Non-diagnostic
+                              </button>
+                              <span id={`non-diagnostic-${e.id}`} className="sr-only">All rated hypotheses have the same rating; this evidence item does not distinguish among them.</span>
+                              {showTooltip === `non-diagnostic-${e.id}` && (
+                                <span role="tooltip" className="absolute left-0 bottom-full z-50 mb-1 w-56 rounded border p-2 text-xs shadow-lg"
+                                  style={{ backgroundColor: 'var(--iw-surface)', borderColor: 'var(--iw-border)', color: 'var(--iw-text)' }}>
+                                  All rated hypotheses have the same rating, so this item does not distinguish among them.
+                                </span>
+                              )}
+                            </span>
+                          )}
+                          {isCritical && (
+                            <span className="relative">
+                              <button type="button" className="rounded border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-xxs text-red-400 focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                aria-describedby={`critical-${e.id}`}
+                                onFocus={() => setShowTooltip(`critical-${e.id}`)}
+                                onBlur={() => setShowTooltip(null)}
+                                onKeyDown={(ev) => { if (ev.key === 'Escape') setShowTooltip(null); }}
+                                onMouseEnter={() => setShowTooltip(`critical-${e.id}`)}
+                                onMouseLeave={() => setShowTooltip(null)}>
+                                Critical
+                              </button>
+                              <span id={`critical-${e.id}`} className="sr-only">Removing this evidence item changes the set of leading hypotheses.</span>
+                              {showTooltip === `critical-${e.id}` && (
+                                <span role="tooltip" className="absolute left-0 bottom-full z-50 mb-1 w-56 rounded border p-2 text-xs shadow-lg"
+                                  style={{ backgroundColor: 'var(--iw-surface)', borderColor: 'var(--iw-border)', color: 'var(--iw-text)' }}>
+                                  Removing this item changes the set of leading hypotheses.
+                                </span>
+                              )}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       {e.attackTechniques && e.attackTechniques.length > 0 && (
                         <div className="mt-1.5">
                           <TechniqueChips
@@ -558,7 +621,8 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
                   );
                 })}
               </tr>
-            ))}
+              );
+            })}
           </tbody>
           {/* Score bar footer */}
           {matrix.hypotheses.length > 0 && (
