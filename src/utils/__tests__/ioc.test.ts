@@ -13,7 +13,9 @@ describe('IOC extraction', () => {
     ['user(at)host.example.com', 'email', 'user@host.example.com'],
     ['hXXp://evil[.]com/path', 'url', 'http://evil.com/path'],
   ])('extracts and refangs %s', (input, type, cleanValue) => {
-    const [ioc] = values(input);
+    const iocs = values(input);
+    expect(iocs).toHaveLength(1);
+    const [ioc] = iocs;
     expect(ioc?.type).toBe(type);
     expect(formatIOC(ioc!.value, ioc!.type, false)).toBe(cleanValue);
   });
@@ -24,6 +26,11 @@ describe('IOC extraction', () => {
     const cleanSet = (iocs: ReturnType<typeof values>) =>
       new Set(iocs.map(({ value, type }) => `${type}:${formatIOC(value, type, false).toLowerCase()}`));
     const defanged = extracted.map(({ value, type }) => formatIOC(value, type, true));
+    expect(defanged).toEqual([
+      'hxxps[://]evil[.]example[.]com/a',
+      'user[at]example[.]com',
+      '192[.]0[.]2[.]7',
+    ]);
     const extractedAgain = values(defanged.join(' '));
 
     expect(cleanSet(extractedAgain)).toEqual(cleanSet(extracted));
@@ -33,6 +40,15 @@ describe('IOC extraction', () => {
     const result = extractIOCs('evil.example.com evil[.]example[.]com');
     expect(result.iocs.filter(({ type }) => type === 'domain')).toHaveLength(1);
     expect(result.duplicatesRemoved).toBe(1);
+  });
+
+  it.each([
+    'https://evil.example.com/a hxxps[://]evil[.]example[.]com/a',
+    'user@example.com user[@]example.com',
+  ])('does not extract lower-priority domains from duplicate %s', (input) => {
+    const result = values(input);
+    expect(result).toHaveLength(1);
+    expect(result[0].type).toMatch(/^(url|email)$/);
   });
 
   it('prefers longer hashes and extracts CVEs', () => {
@@ -59,5 +75,31 @@ describe('IOC extraction', () => {
     expect(values('hxxp.example.com')).toEqual([
       expect.objectContaining({ type: 'domain', value: 'hxxp.example.com' }),
     ]);
+  });
+
+  it('extracts complete compressed, full, and IPv4-mapped IPv6 addresses', () => {
+    const result = values('2001:db8::1 2001:0db8:0000:0000:0000:ff00:0042:8329 ::ffff:192.0.2.128 ::1');
+    expect(result.filter(({ type }) => type === 'ipv6').map(({ value }) => value)).toEqual([
+      '2001:db8::1',
+      '2001:0db8:0000:0000:0000:ff00:0042:8329',
+      '::ffff:192.0.2.128',
+      '::1',
+    ]);
+  });
+
+  it('rejects title-case prose that resembles a domain', () => {
+    expect(values('Mr.Smith Dr.Jones a.m.Then attack.Then Fig.Then')).toEqual([]);
+  });
+
+  it('does not backtrack excessively on a long dotted run', () => {
+    const input = 'a.'.repeat(100_000);
+    const start = performance.now();
+    expect(values(input)).toEqual([]);
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
+  it('rejects leading-zero IPv4 octets and common file extensions', () => {
+    const result = values('01.2.3.4 1.02.3.4 1.2.3.04 package.ts app.tsx view.jsx style.css page.html readme.txt data.csv config.yml config.yaml package.lock app.log icon.png photo.jpg photo.jpeg image.svg archive.zip report.docx tool.exe brief.pdf');
+    expect(result.some(({ type }) => type === 'ipv4' || type === 'domain')).toBe(false);
   });
 });

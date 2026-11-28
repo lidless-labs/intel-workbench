@@ -26,7 +26,7 @@ export function defangValue(value: string, type: IOCType): string {
     case 'url':
       return value.replace(/^https?/i, (scheme) => scheme.toLowerCase().replace('http', 'hxxp')).replace(/:\/\//, '[://]').replace(/\./g, '[.]');
     case 'email':
-      return value.replace(/@/g, '[@]').replace(/\./g, '[.]');
+      return value.replace(/@/g, '[at]').replace(/\./g, '[.]');
     default:
       return value;
   }
@@ -39,7 +39,10 @@ export function formatIOC(value: string, type: IOCType, isDefanged: boolean): st
 
 const DOT = String.raw`(?:\.|\[\.\]|\[dot\]|\(\.\)|\(dot\))`;
 const LABEL = String.raw`[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?`;
-const DENIED_TLDS = new Set(['js', 'py', 'sh', 'md', 'json']);
+const DENIED_TLDS = new Set([
+  'js', 'py', 'sh', 'md', 'json', 'ts', 'tsx', 'jsx', 'css', 'html', 'txt', 'csv', 'yml', 'yaml',
+  'lock', 'log', 'png', 'jpg', 'jpeg', 'svg', 'zip', 'docx', 'exe', 'pdf',
+]);
 
 const PATTERNS: { type: IOCType; regex: RegExp }[] = [
   {
@@ -48,26 +51,32 @@ const PATTERNS: { type: IOCType; regex: RegExp }[] = [
   },
   {
     type: 'email',
-    regex: new RegExp(`[a-zA-Z0-9._%+\\-]+(?:@|\\[@\\]|\\[at\\]|\\(at\\))[a-zA-Z0-9-]+(?:${DOT}[a-zA-Z0-9-]+)*${DOT}[a-zA-Z]{2,24}`, 'gi'),
+    regex: new RegExp(`[a-zA-Z0-9._%+\\-]{1,64}(?:@|\\[@\\]|\\[at\\]|\\(at\\))[a-zA-Z0-9-]+(?:${DOT}[a-zA-Z0-9-]+)*${DOT}[a-zA-Z]{2,24}`, 'gi'),
   },
   { type: 'cve', regex: /\bCVE-\d{4}-\d{4,}\b/gi },
   { type: 'sha256', regex: /\b[a-fA-F0-9]{64}\b/g },
   { type: 'sha1', regex: /\b[a-fA-F0-9]{40}\b/g },
   { type: 'md5', regex: /\b[a-fA-F0-9]{32}\b/g },
-  { type: 'ipv6', regex: /(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|(?:[0-9a-fA-F]{1,4}:){1,7}:|(?:[0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|::(?:[fF]{4}:)?(?:\d{1,3}\.){3}\d{1,3}/g },
+  {
+    type: 'ipv6',
+    regex: /(?:(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|(?:[0-9a-fA-F]{1,4}:){1,7}:|(?:[0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|::(?:[fF]{4}:)?(?:\d{1,3}\.){3}\d{1,3}|::(?:[0-9a-fA-F]{1,4})?)(?![0-9a-fA-F:])/g,
+  },
   { type: 'ipv4', regex: /\b\d{1,3}(?:\[\.\]|\[dot\]|\(\.\)|\(dot\)|\.)\d{1,3}(?:\[\.\]|\[dot\]|\(\.\)|\(dot\)|\.)\d{1,3}(?:\[\.\]|\[dot\]|\(\.\)|\(dot\)|\.)\d{1,3}\b/gi },
-  { type: 'domain', regex: new RegExp(`\\b(?:${LABEL}${DOT})+([a-zA-Z]{2,24})\\b`, 'gi') },
+  { type: 'domain', regex: new RegExp(`(?<![\\w.\\-])(?:${LABEL}${DOT})+([a-zA-Z]{2,24})\\b`, 'gi') },
 ];
 
 function isValidCandidate(type: IOCType, value: string): boolean {
   const clean = refang(value);
   if (type === 'ipv4') {
     const octets = clean.split('.');
-    return octets.length === 4 && octets.every((octet) => Number(octet) >= 0 && Number(octet) <= 255);
+    return octets.length === 4 && octets.every((octet) =>
+      Number(octet) >= 0 && Number(octet) <= 255 && !(octet.length > 1 && octet.startsWith('0'))
+    );
   }
   if (type === 'domain') {
     const labels = clean.split('.');
-    return !DENIED_TLDS.has(labels[labels.length - 1]?.toLowerCase() ?? '');
+    const tld = labels[labels.length - 1] ?? '';
+    return tld === tld.toLowerCase() && !DENIED_TLDS.has(tld.toLowerCase());
   }
   return true;
 }
@@ -84,19 +93,26 @@ export function extractIOCs(input: string): { iocs: ExtractedIOC[]; duplicatesRe
     while ((match = regex.exec(input)) !== null) {
       const start = match.index;
       const end = start + match[0].length;
-      if (Array.from({ length: end - start }, (_, i) => claimed.has(start + i)).some(Boolean)) continue;
+      let overlaps = false;
+      for (let i = start; i < end; i++) {
+        if (claimed.has(i)) {
+          overlaps = true;
+          break;
+        }
+      }
+      if (overlaps) continue;
 
       let raw = match[0].replace(/[),.;!?]+$/g, '');
       if (!raw) continue;
       const normalized = refang(raw).toLowerCase();
       if (!isValidCandidate(type, raw)) continue;
+      for (let i = start; i < start + raw.length; i++) claimed.add(i);
       const key = `${type}:${normalized}`;
       if (seen.has(key)) {
         duplicatesRemoved++;
         continue;
       }
       seen.add(key);
-      for (let i = start; i < start + raw.length; i++) claimed.add(i);
       results.push({ value: raw, type, selected: false });
     }
   }
