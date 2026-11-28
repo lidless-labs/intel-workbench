@@ -30,13 +30,6 @@ export function DocsPage() {
             All data is stored locally in your browser via localStorage. Nothing is sent to any
             server — Intel Workbench works fully offline once loaded.
           </p>
-          <p className="text-sm leading-relaxed mt-3" style={{ color: theme.textMuted }}>
-            <strong style={{ color: theme.text }}>Diagnosticity</strong> flags evidence whose rated
-            hypotheses all receive the same rating, since that item does not distinguish among them.
-            <strong style={{ color: theme.text }}> Sensitivity</strong> removes each item in turn and
-            flags evidence whose removal changes the preferred hypothesis. The matrix also shows the
-            score margin between its two leading hypotheses. These checks are included in Markdown exports.
-          </p>
         </>
       ),
     },
@@ -301,6 +294,14 @@ export function DocsPage() {
             The hypothesis with the lowest overall score is identified as the{' '}
             <strong style={{ color: theme.text }}>preferred hypothesis</strong> — it has the best
             fit with the available evidence.
+          </p>
+          <p className="text-sm leading-relaxed mt-3" style={{ color: theme.textMuted }}>
+            <strong style={{ color: theme.text }}>Diagnosticity</strong> flags evidence with the
+            same real rating across at least two hypotheses, ignoring N/A and unrated cells.
+            <strong style={{ color: theme.text }}> Sensitivity</strong> removes each evidence item
+            in turn and flags items whose removal changes the set of leading hypotheses. The matrix
+            shows the score margin between the two leaders, or identifies a tie. Markdown exports
+            include these checks.
           </p>
         </>
       ),

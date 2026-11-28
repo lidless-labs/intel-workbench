@@ -116,7 +116,9 @@ export function ExportPage() {
       lines.push(`- **Non-diagnostic evidence:** ${nonDiagnostic.length
         ? nonDiagnostic.map((item) => escapeCell(matrix.evidence.find((e) => e.id === item.evidenceId)?.description ?? item.evidenceId)).join('; ')
         : 'None identified'}`);
-      lines.push(`- **Margin between the top two hypotheses:** ${sensitivity.margin === null ? 'Not available (fewer than two hypotheses)' : sensitivity.margin}`);
+      lines.push(`- **Margin between the top two hypotheses:** ${sensitivity.margin === null
+        ? 'Not available (fewer than two hypotheses)'
+        : sensitivity.margin === 0 ? 'Tie, margin 0' : sensitivity.margin}`);
       lines.push(`- **Critical evidence:** ${sensitivity.criticalEvidenceIds.length
         ? sensitivity.criticalEvidenceIds.map((id) => escapeCell(matrix.evidence.find((e) => e.id === id)?.description ?? id)).join('; ')
         : 'None identified'}`);
