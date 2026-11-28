@@ -149,8 +149,8 @@ intel-workbench/
     │   │   └── BiasChecklist.tsx
     │   ├── layout/
     │   │   ├── AnalystDeskLayout.tsx # Main application layout
-    │   │   ├── AppShell.tsx   # Shared sidebar layout
-    │   │   └── themeStyle.ts  # Theme CSS variable styles
+    │   │   ├── AppShell.tsx   # Unused legacy sidebar layout
+    │   │   └── themeStyle.ts  # Unused theme CSS variable helper
     │   └── GuidedTour.tsx     # driver.js onboarding tour
     ├── contexts/
     │   └── ThemeContext.tsx    # Theme color provider
