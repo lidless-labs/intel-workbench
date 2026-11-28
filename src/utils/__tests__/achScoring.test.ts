@@ -7,6 +7,8 @@ import {
   getNormalizedScores,
   getRatingLabel,
   cycleRating,
+  getDiagnosticity,
+  getSensitivity,
 } from '../achScoring';
 
 function ev(
@@ -181,6 +183,90 @@ describe('getNormalizedScores', () => {
       { e1: { h1: 'C', h2: 'C', h3: 'C' } },
     );
     expect(getNormalizedScores(m)).toEqual({ h1: 50, h2: 50, h3: 50 });
+  });
+});
+
+describe('getDiagnosticity', () => {
+  it('flags rows with the same explicit rating across hypotheses', () => {
+    const m = matrix([hy('h1'), hy('h2'), hy('h3')], [ev('same'), ev('mixed')], {
+      same: { h1: 'C', h2: 'C', h3: 'C' },
+      mixed: { h1: 'C', h2: 'I', h3: 'C' },
+    });
+    expect(getDiagnosticity(m)).toEqual([
+      { evidenceId: 'same', distinctRatings: 1, nonDiagnostic: true },
+      { evidenceId: 'mixed', distinctRatings: 2, nonDiagnostic: false },
+    ]);
+  });
+
+  it('returns no results for fewer than two hypotheses or empty matrices', () => {
+    expect(getDiagnosticity(matrix([hy('h1')], [ev('e1')]))).toEqual([]);
+    expect(getDiagnosticity(matrix([], []))).toEqual([]);
+  });
+
+  it('ignores N/A and unrated cells and requires two real ratings', () => {
+    const m = matrix([hy('h1'), hy('h2'), hy('h3'), hy('h4')], [
+      ev('with-na'), ev('all-na'), ev('partially-rated'), ev('one-rating'),
+    ], {
+      'with-na': { h1: 'C', h2: 'C', h3: 'NA' },
+      'all-na': { h1: 'NA', h2: 'NA' },
+      'partially-rated': { h1: 'N', h2: 'N' },
+      'one-rating': { h1: 'C' },
+    });
+    expect(getDiagnosticity(m)).toEqual([
+      { evidenceId: 'with-na', distinctRatings: 1, nonDiagnostic: true },
+      { evidenceId: 'all-na', distinctRatings: 0, nonDiagnostic: false },
+      { evidenceId: 'partially-rated', distinctRatings: 1, nonDiagnostic: true },
+      { evidenceId: 'one-rating', distinctRatings: 1, nonDiagnostic: false },
+    ]);
+  });
+});
+
+describe('getSensitivity', () => {
+  it('reports the single item whose removal changes the preferred hypothesis and score margin', () => {
+    const m = matrix([hy('h1'), hy('h2')], [ev('critical'), ev('other')], {
+      critical: { h1: 'I', h2: 'C' },
+      other: { h1: 'C', h2: 'N' },
+    });
+    expect(findPreferredHypothesis(m)).toBe('h2');
+    expect(getSensitivity(m)).toEqual({ criticalEvidenceIds: ['critical'], margin: 2 });
+  });
+
+  it('returns the same critical set regardless of hypothesis column order', () => {
+    const evidence = [ev('e1'), ev('e2')];
+    const ratings = { e1: { h2: 'I' as const }, e2: { h1: 'N' as const, h2: 'N' as const } };
+    const firstOrder = matrix([hy('h1'), hy('h2')], evidence, ratings);
+    const reversedOrder = matrix([hy('h2'), hy('h1')], evidence, ratings);
+    expect(getSensitivity(firstOrder)).toEqual({ criticalEvidenceIds: ['e1'], margin: 2 });
+    expect(getSensitivity(reversedOrder)).toEqual(getSensitivity(firstOrder));
+  });
+
+  it('marks both items whose removal breaks a genuine tie between leading hypotheses', () => {
+    const m = matrix([hy('h1'), hy('h2')], [ev('e1'), ev('e2')], {
+      e1: { h1: 'I', h2: 'C' },
+      e2: { h1: 'C', h2: 'I' },
+    });
+    expect(getSensitivity(m)).toEqual({ criticalEvidenceIds: ['e1', 'e2'], margin: 0 });
+  });
+
+  it('uses credibility and relevance weights when finding critical evidence', () => {
+    const m = matrix([hy('h1'), hy('h2')], [
+      ev('high-critical', 'High', 'High'), ev('low-other', 'Low', 'Low'),
+    ], {
+      'high-critical': { h1: 'C', h2: 'N' },
+      'low-other': { h1: 'I', h2: 'N' },
+    });
+    expect(findPreferredHypothesis(m)).toBe('h1');
+    expect(getSensitivity(m)).toEqual({ criticalEvidenceIds: ['high-critical'], margin: 1.75 });
+  });
+
+  it('reports zero margin for tied scores and empty results for empty or single-hypothesis matrices', () => {
+    expect(getSensitivity(matrix([hy('h1'), hy('h2')], []))).toEqual({
+      criticalEvidenceIds: [], margin: 0,
+    });
+    expect(getSensitivity(matrix([], []))).toEqual({ criticalEvidenceIds: [], margin: null });
+    expect(getSensitivity(matrix([hy('h1')], [ev('e1')]))).toEqual({
+      criticalEvidenceIds: [], margin: null,
+    });
   });
 });
 
