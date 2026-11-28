@@ -16,7 +16,7 @@ export function AppShell({ children }: AppShellProps) {
   const location = useLocation();
   const basePath = useBasePath();
   const { mode, toggleMode } = useThemeMode();
-  const navItems = getNavRoutes('default', basePath);
+  const navItems = getNavRoutes(basePath);
 
   return (
     <div className="flex h-screen overflow-hidden transition-colors duration-200">

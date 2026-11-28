@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 
-const AnalystDeskLayout = lazy(() => import('./variants/v3/Layout'));
+const AnalystDeskLayout = lazy(() => import('./components/layout/AnalystDeskLayout'));
 
 function LoadingFallback() {
   return (

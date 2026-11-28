@@ -417,7 +417,7 @@ export function DocsPage() {
               },
               {
                 q: 'Which interface does Intel Workbench use?',
-                a: 'Intel Workbench uses the Analyst\'s Desk interface across the application. The former variant picker and alternate layouts were removed so design and accessibility work stays focused on one interface.',
+                a: 'Intel Workbench uses the Analyst\'s Desk interface across the application, with one layout for all workspaces.',
               },
             ].map((item) => (
               <div key={item.q}>
