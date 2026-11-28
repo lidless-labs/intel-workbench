@@ -376,7 +376,7 @@ export function DocsPage() {
               { keys: 'Tab', action: 'Move focus to next interactive element' },
               { keys: 'Shift + Tab', action: 'Move focus to previous interactive element' },
               { keys: 'Enter', action: 'Confirm inline edit (hypothesis name, evidence text)' },
-              { keys: 'Escape', action: 'Cancel inline edit or close modal' },
+              { keys: 'Escape', action: 'Cancel inline edit or close a picker or tooltip' },
               { keys: 'Shift + Enter', action: 'New line in evidence text area (during edit)' },
             ].map((shortcut) => (
               <div

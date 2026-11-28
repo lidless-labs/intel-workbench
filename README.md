@@ -86,7 +86,7 @@ CI runs typecheck + tests + production build on every push (`.github/workflows/c
 - **Score Visualization** : Real-time normalized score bars showing hypothesis support levels with color-coded confidence indicators
 - **ICD 203 Estimative Language** : Pick a likelihood band ("almost no chance" through "almost certainly") with the canonical 1-5%/5-20%/.../95-99% ranges per ODNI Analytic Standards; the preferred hypothesis displays a probability ribbon on the matrix and in Markdown exports
 - **Evidence Weighting** : Credibility and relevance ratings (High/Medium/Low) that feed into weighted inconsistency scores
-- **Analyst's Desk Interface** : A focused, light workspace shared across projects, matrices, bias review, and exports
+- **Analyst's Desk Interface** : A focused, light workspace shared across every workbench page
 - **In-App Guided Tour** : First-visit walkthrough powered by driver.js highlighting every major feature
 - **Built-In Documentation** : Comprehensive help page covering ACH methodology, scoring, bias awareness, and keyboard shortcuts
 - **Offline-First** : All data persisted in localStorage; works without any server
@@ -232,7 +232,7 @@ where:
 Lower (more negative) scores indicate stronger support. The hypothesis with the lowest score is flagged as **preferred**.
 
 ACH also checks **diagnosticity** and **sensitivity**. Evidence with the same explicit rating
-across all rated hypotheses is marked non-diagnostic because it does not distinguish among them.
+across at least two hypotheses, ignoring N/A and unrated cells, is marked non-diagnostic because it does not distinguish among them.
 Sensitivity removes each evidence item in turn and marks items whose removal changes the set of
 leading hypotheses, including removals that create or break a tie. The matrix displays the score
 margin between the two leading hypotheses and labels a zero margin as a tie. A small margin or a
