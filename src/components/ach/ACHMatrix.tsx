@@ -522,6 +522,7 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
                                 aria-describedby={`non-diagnostic-${e.id}`}
                                 onFocus={() => setShowTooltip(`non-diagnostic-${e.id}`)}
                                 onBlur={() => setShowTooltip(null)}
+                                onKeyDown={(ev) => { if (ev.key === 'Escape') setShowTooltip(null); }}
                                 onMouseEnter={() => setShowTooltip(`non-diagnostic-${e.id}`)}
                                 onMouseLeave={() => setShowTooltip(null)}>
                                 Non-diagnostic
@@ -541,6 +542,7 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
                                 aria-describedby={`critical-${e.id}`}
                                 onFocus={() => setShowTooltip(`critical-${e.id}`)}
                                 onBlur={() => setShowTooltip(null)}
+                                onKeyDown={(ev) => { if (ev.key === 'Escape') setShowTooltip(null); }}
                                 onMouseEnter={() => setShowTooltip(`critical-${e.id}`)}
                                 onMouseLeave={() => setShowTooltip(null)}>
                                 Critical

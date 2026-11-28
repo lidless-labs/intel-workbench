@@ -218,9 +218,10 @@ Lower (more negative) scores indicate stronger support. The hypothesis with the 
 
 ACH also checks **diagnosticity** and **sensitivity**. Evidence with the same explicit rating
 across all rated hypotheses is marked non-diagnostic because it does not distinguish among them.
-Sensitivity removes each evidence item in turn and marks items whose removal changes the preferred
-hypothesis. The matrix displays the score margin between the two leading hypotheses; a small margin
-or critical item signals that the conclusion depends on a narrow scoring difference or evidence item.
+Sensitivity removes each evidence item in turn and marks items whose removal changes the set of
+leading hypotheses, including removals that create or break a tie. The matrix displays the score
+margin between the two leading hypotheses and labels a zero margin as a tie. A small margin or a
+critical item means the conclusion depends on a narrow scoring difference or a single evidence item.
 Markdown exports include these checks.
 
 ---
