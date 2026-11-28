@@ -27,6 +27,11 @@ export function DocsPage() {
             evidence-based assessments.
           </p>
           <p className="text-sm leading-relaxed mt-3" style={{ color: theme.textMuted }}>
+            The workbench also extracts indicators of compromise from text and maps intrusion events
+            with the Diamond Model. The Export page can import evidence-record envelopes into a
+            project and matrix.
+          </p>
+          <p className="text-sm leading-relaxed mt-3" style={{ color: theme.textMuted }}>
             All data is stored locally in your browser via localStorage. Nothing is sent to any
             server — Intel Workbench works fully offline once loaded.
           </p>
@@ -189,7 +194,8 @@ export function DocsPage() {
                 <strong style={{ color: theme.text }}>Export your analysis</strong>
                 <p className="mt-1">
                   Use the Export page to download your project as JSON (for backup/import) or
-                  Markdown (for reports and documentation).
+                  Markdown (for reports and documentation). You can also import evidence-record
+                  envelopes into the selected project and matrix.
                 </p>
               </div>
             </li>
@@ -370,7 +376,7 @@ export function DocsPage() {
               { keys: 'Tab', action: 'Move focus to next interactive element' },
               { keys: 'Shift + Tab', action: 'Move focus to previous interactive element' },
               { keys: 'Enter', action: 'Confirm inline edit (hypothesis name, evidence text)' },
-              { keys: 'Escape', action: 'Cancel inline edit or close modal' },
+              { keys: 'Escape', action: 'Cancel inline edit or close a picker or tooltip' },
               { keys: 'Shift + Enter', action: 'New line in evidence text area (during edit)' },
             ].map((shortcut) => (
               <div
@@ -405,7 +411,7 @@ export function DocsPage() {
             {[
               {
                 q: 'Where is my data stored?',
-                a: 'All data is stored in your browser\'s localStorage under the key "intel-workbench-projects". Nothing is sent to any server. Clearing your browser data will erase your projects — use the Export feature to back up.',
+                a: 'Project data is stored in your browser\'s localStorage under "intel-workbench-projects", IOC extraction state under "intel-workbench-ioc", Diamond Model events under "intel-workbench-diamond", and the first-visit tour flag under "intel-workbench-tour-complete". Nothing is sent to an application server. Clearing browser data will erase this state. Use Export to back up project data.',
               },
               {
                 q: 'Can I share projects with teammates?',
