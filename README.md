@@ -148,7 +148,9 @@ intel-workbench/
     │   ├── bias/
     │   │   └── BiasChecklist.tsx
     │   ├── layout/
-    │   │   └── AppShell.tsx   # Default sidebar layout
+    │   │   ├── AnalystDeskLayout.tsx # Main application layout
+    │   │   ├── AppShell.tsx   # Unused legacy sidebar layout
+    │   │   └── themeStyle.ts  # Unused theme CSS variable helper
     │   └── GuidedTour.tsx     # driver.js onboarding tour
     ├── contexts/
     │   └── ThemeContext.tsx    # Theme color provider
@@ -169,9 +171,6 @@ intel-workbench/
     │   ├── achScoring.ts      # Scoring algorithms
     │   ├── id.ts              # ID generator
     │   └── useBasePath.ts     # Navigation base-path helper
-    └── variants/
-        ├── variantStyle.ts    # Shared layout style helpers
-        └── v3/Layout.tsx      # Analyst's Desk
 ```
 
 ---

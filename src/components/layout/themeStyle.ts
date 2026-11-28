@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { ThemeColors } from '../contexts/ThemeContext';
+import type { ThemeColors } from '../../contexts/ThemeContext';
 
 export function themeVariableStyle(theme: ThemeColors): CSSProperties {
   return {

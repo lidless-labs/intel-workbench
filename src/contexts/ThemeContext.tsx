@@ -19,8 +19,6 @@ export interface ThemeColors {
   fontHeading: string;
   /** Body font family */
   fontBody: string;
-  /** Variant name */
-  variantName: string;
 }
 
 export const DARK_THEME: ThemeColors = {
@@ -32,7 +30,6 @@ export const DARK_THEME: ThemeColors = {
   border: 'rgba(51,65,85,0.5)',
   fontHeading: 'Inter, system-ui, sans-serif',
   fontBody: 'Inter, system-ui, sans-serif',
-  variantName: 'default',
 };
 
 export const LIGHT_THEME: ThemeColors = {
@@ -44,7 +41,6 @@ export const LIGHT_THEME: ThemeColors = {
   border: 'rgba(226,232,240,1)',
   fontHeading: 'Inter, system-ui, sans-serif',
   fontBody: 'Inter, system-ui, sans-serif',
-  variantName: 'analyst-desk',
 };
 
 export const DEFAULT_THEME = DARK_THEME;

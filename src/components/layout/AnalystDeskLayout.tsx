@@ -14,14 +14,13 @@ const THEME: ThemeColors = {
   border: 'rgba(226,232,240,1)',
   fontHeading: 'Inter, system-ui, sans-serif',
   fontBody: 'Inter, system-ui, sans-serif',
-  variantName: 'analyst-desk',
 };
 
 export default function AnalystDeskLayout() {
   const activeProject = useProjectStore((s) => s.getActiveProject());
   const location = useLocation();
   const storageError = getProjectStorageError();
-  const navItems = getNavRoutes('v3', '');
+  const navItems = getNavRoutes();
 
   return (
     <ThemeProvider theme={THEME}>
