@@ -2,6 +2,7 @@ import { beforeEach, describe, it, expect, vi } from 'vitest';
 import manual from '../../utils/__tests__/fixtures/evidence-record/hotwash-manual-export.json';
 import vervet from '../../utils/__tests__/fixtures/evidence-record/vervet-export.json';
 import wazuh from '../../utils/__tests__/fixtures/evidence-record/hotwash-wazuh-export.json';
+import { formatAttackMarkdown } from '../../utils/attackExport';
 
 const values = new Map<string, string>();
 let rejectWrites = false;
@@ -30,6 +31,17 @@ const setup = () => {
 };
 
 describe('atomic evidence import', () => {
+  it('keeps retired ATT&CK IDs in native JSON and Markdown exports', () => {
+    const { store, projectId, matrixId } = setup();
+    const retiredId = 'T1070.001';
+    const evidence = store.projects[0].achMatrices[0].evidence[0];
+    store.updateEvidence(projectId, matrixId, evidence.id, { attackTechniques: [retiredId] });
+    const exported = store.exportProject(projectId)!;
+
+    expect(JSON.parse(exported).achMatrices[0].evidence[0].attackTechniques).toEqual([retiredId]);
+    expect(formatAttackMarkdown([retiredId])).toBe(retiredId);
+  });
+
   it('appends actual exporter output once, retaining existing analysis and unique local IDs', () => {
     const { store, projectId, matrixId } = setup();
     const old = store.projects[0].achMatrices[0];

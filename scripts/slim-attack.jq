@@ -1,17 +1,15 @@
-# Slim the MITRE ATT&CK Enterprise STIX bundle down to the fields the workbench
-# needs (id, name, tactic, description, platforms, url). Run with:
-#
-#   curl -sL https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json \
-#     | jq -f scripts/slim-attack.jq > src/data/attack-enterprise.json
-#
-([.objects[]
-  | select(.type == "x-mitre-tactic")
-  | {
-      shortname: .x_mitre_shortname,
-      name: .name,
-      id: (.external_references[0].external_id // null)
-    }
-] | sort_by(.name)) as $tactics
+# Slim the maintained MITRE ATT&CK Enterprise STIX bundle for the workbench.
+# Usage: jq -f scripts/slim-attack.jq enterprise-attack.json
+
+([.objects[] | select(.type == "x-mitre-tactic")] | map({key: .id, value: {
+  shortname: .x_mitre_shortname,
+  name: .name,
+  id: ((.external_references // []) | map(select(.source_name == "mitre-attack")) | .[0].external_id // null)
+}}) | from_entries) as $tactics_by_id
+|
+([.objects[] | select(.type == "x-mitre-matrix" and .name == "Enterprise ATT&CK")][0].tactic_refs) as $tactic_refs
+|
+([ $tactic_refs[] | $tactics_by_id[.] | select(. != null) ]) as $tactics
 |
 ([.objects[]
   | select(.type == "attack-pattern")
@@ -25,9 +23,7 @@
             | map(select(.source_name == "mitre-attack"))
             | .[0].url),
       name: .name,
-      description: ((.description // "")
-                     | gsub("\\s+"; " ")
-                     | .[0:280]),
+      description: ((.description // "") | gsub("\\s+"; " ") | .[0:280]),
       tactics: [(.kill_chain_phases // [])[]
                  | select(.kill_chain_name == "mitre-attack")
                  | .phase_name],
@@ -39,6 +35,7 @@
 |
 {
   domain: "enterprise-attack",
+  attackVersion: ([.objects[] | select(.type == "x-mitre-collection" and .name == "Enterprise ATT&CK")][0].x_mitre_version),
   fetched: (now | strftime("%Y-%m-%d")),
   tactics: $tactics,
   techniques: $techs

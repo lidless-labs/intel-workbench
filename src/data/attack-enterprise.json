@@ -1,46 +1,17 @@
 {
   "domain": "enterprise-attack",
-  "fetched": "2026-04-27",
+  "attackVersion": "20.1",
+  "fetched": "2026-11-28",
   "tactics": [
     {
-      "shortname": "collection",
-      "name": "Collection",
-      "id": "TA0009"
+      "shortname": "reconnaissance",
+      "name": "Reconnaissance",
+      "id": "TA0043"
     },
     {
-      "shortname": "command-and-control",
-      "name": "Command and Control",
-      "id": "TA0011"
-    },
-    {
-      "shortname": "credential-access",
-      "name": "Credential Access",
-      "id": "TA0006"
-    },
-    {
-      "shortname": "defense-evasion",
-      "name": "Defense Evasion",
-      "id": "TA0005"
-    },
-    {
-      "shortname": "discovery",
-      "name": "Discovery",
-      "id": "TA0007"
-    },
-    {
-      "shortname": "execution",
-      "name": "Execution",
-      "id": "TA0002"
-    },
-    {
-      "shortname": "exfiltration",
-      "name": "Exfiltration",
-      "id": "TA0010"
-    },
-    {
-      "shortname": "impact",
-      "name": "Impact",
-      "id": "TA0040"
+      "shortname": "resource-development",
+      "name": "Resource Development",
+      "id": "TA0042"
     },
     {
       "shortname": "initial-access",
@@ -48,9 +19,9 @@
       "id": "TA0001"
     },
     {
-      "shortname": "lateral-movement",
-      "name": "Lateral Movement",
-      "id": "TA0008"
+      "shortname": "execution",
+      "name": "Execution",
+      "id": "TA0002"
     },
     {
       "shortname": "persistence",
@@ -63,14 +34,49 @@
       "id": "TA0004"
     },
     {
-      "shortname": "reconnaissance",
-      "name": "Reconnaissance",
-      "id": "TA0043"
+      "shortname": "stealth",
+      "name": "Stealth",
+      "id": "TA0005"
     },
     {
-      "shortname": "resource-development",
-      "name": "Resource Development",
-      "id": "TA0042"
+      "shortname": "defense-impairment",
+      "name": "Defense Impairment",
+      "id": "TA0112"
+    },
+    {
+      "shortname": "credential-access",
+      "name": "Credential Access",
+      "id": "TA0006"
+    },
+    {
+      "shortname": "discovery",
+      "name": "Discovery",
+      "id": "TA0007"
+    },
+    {
+      "shortname": "lateral-movement",
+      "name": "Lateral Movement",
+      "id": "TA0008"
+    },
+    {
+      "shortname": "collection",
+      "name": "Collection",
+      "id": "TA0009"
+    },
+    {
+      "shortname": "command-and-control",
+      "name": "Command and Control",
+      "id": "TA0011"
+    },
+    {
+      "shortname": "exfiltration",
+      "name": "Exfiltration",
+      "id": "TA0010"
+    },
+    {
+      "shortname": "impact",
+      "name": "Impact",
+      "id": "TA0040"
     }
   ],
   "techniques": [
@@ -223,7 +229,7 @@
       "id": "T1003.006",
       "url": "https://attack.mitre.org/techniques/T1003/006",
       "name": "DCSync",
-      "description": "Adversaries may attempt to access credentials and other sensitive information by abusing a Windows Domain Controller's application programming interface (API)(Citation: Microsoft DRSR Dec 2017) (Citation: Microsoft GetNCCChanges) (Citation: Samba DRSUAPI) (Citation: Wine API saml",
+      "description": "Adversaries may attempt to access credentials and other sensitive information by abusing a Windows Domain Controller's application programming interface (API)(Citation: Microsoft DRSR Dec 2017)(Citation: Microsoft GetNCCChanges)(Citation: Samba DRSUAPI)(Citation: Wine API samlib.",
       "tactics": [
         "credential-access"
       ],
@@ -281,7 +287,7 @@
       "name": "Direct Volume Access",
       "description": "Adversaries may directly access a volume to bypass file access controls and file system monitoring. Windows allows programs to have direct access to logical volumes. Programs with direct access may read and write files directly from the drive by analyzing file system data structu",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -314,25 +320,25 @@
       ],
       "is_sub": false,
       "platforms": [
+        "ESXi",
         "Linux",
-        "Windows",
         "macOS",
-        "ESXi"
+        "Windows"
       ]
     },
     {
       "id": "T1010",
       "url": "https://attack.mitre.org/techniques/T1010",
       "name": "Application Window Discovery",
-      "description": "Adversaries may attempt to get a listing of open application windows. Window listings could convey information about how the system is used.(Citation: Prevailion DarkWatchman 2021) For example, information about application windows could be used identify potential data to collect",
+      "description": "Adversaries may attempt to get a listing of open application windows. Window listings could convey information about how the system is used.(Citation: Prevailion DarkWatchman 2021) For example, information about application windows could be used to identify potential data to coll",
       "tactics": [
         "discovery"
       ],
       "is_sub": false,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -384,7 +390,7 @@
       "name": "Rootkit",
       "description": "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components. Rootkits are programs that hide the existence of malware by intercepting/hooking and modifying operating system API calls that supply system ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -556,7 +562,8 @@
       "platforms": [
         "ESXi",
         "Linux",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -637,7 +644,7 @@
       "name": "Obfuscated Files or Information",
       "description": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit. This is common behavior that can be used across different platforms and the network to evade defenses",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -654,13 +661,13 @@
       "name": "Binary Padding",
       "description": "Adversaries may use binary padding to add junk data and change the on-disk representation of malware. This can be done without affecting the functionality or behavior of a binary, but can increase the size of the binary beyond what some security tools are capable of handling due ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -669,7 +676,7 @@
       "name": "Software Packing",
       "description": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable. Packing an executable changes the file signature in an attempt to avoid signature-based detection. Most ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -684,7 +691,7 @@
       "name": "Steganography",
       "description": "Adversaries may use steganography techniques in order to prevent the detection of hidden information. Steganographic techniques can be used to hide data in digital media such as images, audio tracks, video clips, or text files. [Duqu](https://attack.mitre.org/software/S0038) was ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -699,7 +706,7 @@
       "name": "Compile After Delivery",
       "description": "Adversaries may attempt to make payloads difficult to discover and analyze by delivering files to victims as uncompiled code. Text-based source code files may subvert analysis and scrutiny from protections targeting executables/binaries. These payloads will need to be compiled be",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -714,7 +721,7 @@
       "name": "Indicator Removal from Tools",
       "description": "Adversaries may remove indicators from tools if they believe their malicious tool was detected, quarantined, or otherwise curtailed. They can modify the tool by removing the indicator and using the updated version that is no longer detected by the target's defensive systems or su",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -729,13 +736,13 @@
       "name": "HTML Smuggling",
       "description": "Adversaries may smuggle data and files past content filters by hiding malicious payloads inside of seemingly benign HTML files. HTML documents can store large binary objects known as JavaScript Blobs (immutable data that represents raw bytes) that can later be constructed into fi",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
         "Linux",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -744,7 +751,7 @@
       "name": "Dynamic API Resolution",
       "description": "Adversaries may obfuscate then dynamically resolve API functions called by their malware in order to conceal malicious functionalities and impair defensive analysis. Malware commonly uses various [Native API](https://attack.mitre.org/techniques/T1106) functions provided by the OS",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -755,16 +762,16 @@
       "id": "T1027.008",
       "url": "https://attack.mitre.org/techniques/T1027/008",
       "name": "Stripped Payloads",
-      "description": "Adversaries may attempt to make a payload difficult to analyze by removing symbols, strings, and other human readable information. Scripts and executables may contain variables names and other strings that help developers document code functionality. Symbols are often created by ",
+      "description": "Adversaries may attempt to make a payload difficult to analyze by removing symbols, strings, and other human readable information. Scripts and executables may contain variable names and other strings that help developers document code functionality. Symbols are often created by a",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
-        "macOS",
         "Linux",
-        "Windows",
-        "Network Devices"
+        "macOS",
+        "Network Devices",
+        "Windows"
       ]
     },
     {
@@ -773,7 +780,7 @@
       "name": "Embedded Payloads",
       "description": "Adversaries may embed payloads within other files to conceal malicious content from defenses. Otherwise seemingly benign files (such as scripts and executables) may be abused to carry and obfuscate malicious payloads and content. In some cases, embedded payloads may also enable a",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -788,7 +795,7 @@
       "name": "Command Obfuscation",
       "description": "Adversaries may obfuscate content during command execution to impede detection. Command-line obfuscation is a method of making strings and patterns within commands and scripts more difficult to signature and analyze. This type of obfuscation can be included within commands execut",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -803,12 +810,12 @@
       "name": "Fileless Storage",
       "description": "Adversaries may store data in \"fileless\" formats to conceal malicious activity from defenses. Fileless storage can be broadly defined as any format other than a file. Common examples of non-volatile fileless storage in Windows systems include the Windows Registry, event logs, or ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "Linux"
+        "Linux",
+        "Windows"
       ]
     },
     {
@@ -817,7 +824,7 @@
       "name": "LNK Icon Smuggling",
       "description": "Adversaries may smuggle commands to download malicious payloads past content filters by hiding them within otherwise seemingly benign windows shortcut files. Windows shortcut files (.LNK) include many metadata fields, including an icon location field (also known as the `IconEnvir",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -830,7 +837,7 @@
       "name": "Encrypted/Encoded File",
       "description": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection. Encrypting and/or encoding file content aims to conceal malicious artifacts within a file used in an intrusion. Many other techniques, such as [Software Packing](",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -845,13 +852,13 @@
       "name": "Polymorphic Code",
       "description": "Adversaries may utilize polymorphic code (also known as metamorphic or mutating code) to evade detection. Polymorphic code is a type of software capable of changing its runtime footprint during code execution.(Citation: polymorphic-blackberry) With each execution of the software,",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
+        "Linux",
         "macOS",
-        "Linux"
+        "Windows"
       ]
     },
     {
@@ -860,13 +867,13 @@
       "name": "Compression",
       "description": "Adversaries may use compression to obfuscate their payloads or files. Compressed file formats such as ZIP, gzip, 7z, and RAR can compress and archive multiple files together to make it easier and faster to transfer files. In addition to compressing files, adversaries may also com",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -875,7 +882,7 @@
       "name": "Junk Code Insertion",
       "description": "Adversaries may use junk code / dead code to obfuscate a malware’s functionality. Junk code is code that either does not execute, or if it does execute, does not change the functionality of the code. Junk code makes analysis more difficult and time-consuming, as the analyst steps",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -890,7 +897,22 @@
       "name": "SVG Smuggling",
       "description": "Adversaries may smuggle data and files past content filters by hiding malicious payloads inside of seemingly benign SVG files.(Citation: Trustwave SVG Smuggling 2025) SVGs, or Scalable Vector Graphics, are vector-based image files constructed using XML. As such, they can legitima",
       "tactics": [
-        "defense-evasion"
+        "stealth"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1027.018",
+      "url": "https://attack.mitre.org/techniques/T1027/018",
+      "name": "Invisible Unicode",
+      "description": "Adversaries may abuse invisible or non-printing Unicode characters to conceal malicious content within files, scripts, or text. By inserting characters that do not visibly render, adversaries may hide data, alter how content is interpreted, or make malicious code appear as benign",
+      "tactics": [
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -903,7 +925,7 @@
       "id": "T1029",
       "url": "https://attack.mitre.org/techniques/T1029",
       "name": "Scheduled Transfer",
-      "description": "Adversaries may schedule data exfiltration to be performed only at certain times of day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability. When scheduled exfiltration is used, other exfiltration techniques likely apply as w",
+      "description": "Adversaries may schedule data exfiltration to be performed only at certain times of day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability.(Citation: Delay Code Execution in Java) When scheduled exfiltration is used, other e",
       "tactics": [
         "exfiltration"
       ],
@@ -918,7 +940,7 @@
       "id": "T1030",
       "url": "https://attack.mitre.org/techniques/T1030",
       "name": "Data Transfer Size Limits",
-      "description": "An adversary may exfiltrate data in fixed size chunks instead of whole files or limit packet sizes below certain thresholds. This approach may be used to avoid triggering network data transfer threshold alerts.",
+      "description": "An adversary may exfiltrate data in fixed size chunks instead of whole files or limit packet sizes below certain thresholds. This approach may be used to avoid triggering network data transfer threshold alerts.(Citation: Chunked Encoding)",
       "tactics": [
         "exfiltration"
       ],
@@ -952,7 +974,7 @@
       "name": "Masquerading",
       "description": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools. Masquerading occurs when the name or location of an object, legitimate or malicious, is manipulated or abused for the sake of evading defense",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -969,12 +991,12 @@
       "name": "Invalid Code Signature",
       "description": "Adversaries may attempt to mimic features of valid code signatures to increase the chance of deceiving a user, analyst, or tool. Code signing provides a level of authenticity on a binary from the developer and a guarantee that the binary has not been tampered with. Adversaries ca",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -983,7 +1005,7 @@
       "name": "Right-to-Left Override",
       "description": "Adversaries may abuse the right-to-left override (RTLO or RLO) character (U+202E) to disguise a string and/or file name to make it appear benign. RTLO is a non-printing Unicode character that causes the text that follows it to be displayed in reverse. For example, a Windows scree",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -998,7 +1020,7 @@
       "name": "Rename Legitimate Utilities",
       "description": "Adversaries may rename legitimate / system utilities to try to evade security mechanisms concerning the usage of those utilities. Security monitoring and control mechanisms may be in place for legitimate utilities adversaries are capable of abusing, including both built-in binari",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1013,7 +1035,7 @@
       "name": "Masquerade Task or Service",
       "description": "Adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign. Tasks/services executed by the Task Scheduler or systemd will typically be given a name and/or description.(Citation: TechNet Schtasks)(Citation: Systemd Service Units) Win",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1028,7 +1050,7 @@
       "name": "Match Legitimate Resource Name or Location",
       "description": "Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them. This is done for the sake of evading defenses and observation. This may be done by placing an executable in a commonly trusted directory (ex:",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1045,7 +1067,7 @@
       "name": "Space after Filename",
       "description": "Adversaries can hide a program's true filetype by changing the extension of a file. With certain file types (specifically this does not work with .app extensions), appending a space to the end of a filename will change how the file is processed by the operating system. For exampl",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1059,7 +1081,7 @@
       "name": "Double File Extension",
       "description": "Adversaries may abuse a double extension in the filename as a means of masquerading the true file type. A file name may include a secondary file type extension that may cause only the first extension to be displayed (ex: <code>File.txt.exe</code> may render in some views as just ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1072,7 +1094,7 @@
       "name": "Masquerade File Type",
       "description": "Adversaries may masquerade malicious payloads as legitimate files through changes to the payload's formatting, including the file’s signature, extension, icon, and contents. Various file types have a typical standard format, including how they are encoded and organized. For examp",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1087,7 +1109,7 @@
       "name": "Break Process Trees",
       "description": "An adversary may attempt to evade process tree-based analysis by modifying executed malware's parent process ID (PPID). If endpoint protection software leverages the “parent-child\" relationship for detection, breaking this relationship could result in the adversary’s behavior not",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1101,18 +1123,18 @@
       "name": "Masquerade Account Name",
       "description": "Adversaries may match or approximate the names of legitimate accounts to make newly created ones appear benign. This will typically occur during [Create Account](https://attack.mitre.org/techniques/T1136), although accounts may also be renamed at a later date. This may also coinc",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
+        "Containers",
+        "IaaS",
+        "Identity Provider",
         "Linux",
         "macOS",
-        "Windows",
-        "SaaS",
-        "IaaS",
-        "Containers",
         "Office Suite",
-        "Identity Provider"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -1121,7 +1143,7 @@
       "name": "Overwrite Process Arguments",
       "description": "Adversaries may modify a process's in-memory arguments to change its name in order to appear as a legitimate or benign process. On Linux, the operating system stores command-line arguments in the process’s stack and passes them to the `main()` function as the `argv` array. The fi",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1134,7 +1156,7 @@
       "name": "Browser Fingerprint",
       "description": "Adversaries may attempt to blend in with legitimate traffic by spoofing browser and system attributes like operating system, system language, platform, user-agent string, resolution, time zone, etc. The HTTP User-Agent request header is a string that lets servers and network peer",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -1154,11 +1176,11 @@
       ],
       "is_sub": false,
       "platforms": [
-        "macOS",
-        "Windows",
+        "ESXi",
         "Linux",
+        "macOS",
         "Network Devices",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -1260,18 +1282,18 @@
       ],
       "is_sub": false,
       "platforms": [
+        "IaaS",
         "Linux",
         "macOS",
-        "Windows",
         "Network Devices",
-        "IaaS"
+        "Windows"
       ]
     },
     {
       "id": "T1041",
       "url": "https://attack.mitre.org/techniques/T1041",
       "name": "Exfiltration Over C2 Channel",
-      "description": "Adversaries may steal data by exfiltrating it over an existing command and control channel. Stolen data is encoded into the normal communications channel using the same protocol as command and control communications.",
+      "description": "Adversaries may steal data by exfiltrating it over an existing command and control channel. Stolen data is encoded into the normal communications channel using the same protocol as command and control communications.(Citation: C2 FRAMEWORKS)",
       "tactics": [
         "exfiltration"
       ],
@@ -1360,10 +1382,10 @@
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -1393,12 +1415,12 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
+        "ESXi",
         "IaaS",
         "Linux",
         "macOS",
         "Network Devices",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -1443,11 +1465,12 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
+        "Containers",
+        "ESXi",
         "Linux",
         "macOS",
-        "Containers",
-        "ESXi"
+        "Network Devices",
+        "Windows"
       ]
     },
     {
@@ -1535,7 +1558,7 @@
       "name": "Process Injection",
       "description": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges. Process injection is a method of executing arbitrary code in the address space of a separate live process. Running code in the context of another process ma",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": false,
@@ -1551,7 +1574,7 @@
       "name": "Dynamic-link Library Injection",
       "description": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges. DLL injection is a method of executing arbitrary code in the address space of a separate live process. DLL injection is commonly pe",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1565,7 +1588,7 @@
       "name": "Portable Executable Injection",
       "description": "Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges. PE injection is a method of executing arbitrary code in the address space of a separate live process. PE injection is commonly performe",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1579,7 +1602,7 @@
       "name": "Thread Execution Hijacking",
       "description": "Adversaries may inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges. Thread Execution Hijacking is a method of executing arbitrary code in the address space of a separate live process. Thread Execution Hija",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1593,7 +1616,7 @@
       "name": "Asynchronous Procedure Call",
       "description": "Adversaries may inject malicious code into processes via the asynchronous procedure call (APC) queue in order to evade process-based defenses as well as possibly elevate privileges. APC injection is a method of executing arbitrary code in the address space of a separate live proc",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1607,7 +1630,7 @@
       "name": "Thread Local Storage",
       "description": "Adversaries may inject malicious code into processes via thread local storage (TLS) callbacks in order to evade process-based defenses as well as possibly elevate privileges. TLS callback injection is a method of executing arbitrary code in the address space of a separate live pr",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1621,7 +1644,7 @@
       "name": "Ptrace System Calls",
       "description": "Adversaries may inject malicious code into processes via ptrace (process trace) system calls in order to evade process-based defenses as well as possibly elevate privileges. Ptrace system call injection is a method of executing arbitrary code in the address space of a separate li",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1635,7 +1658,7 @@
       "name": "Proc Memory",
       "description": "Adversaries may inject malicious code into processes via the /proc filesystem in order to evade process-based defenses as well as possibly elevate privileges. Proc memory injection is a method of executing arbitrary code in the address space of a separate live process. Proc memor",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1647,9 +1670,9 @@
       "id": "T1055.011",
       "url": "https://attack.mitre.org/techniques/T1055/011",
       "name": "Extra Window Memory Injection",
-      "description": "Adversaries may inject malicious code into process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges. EWM injection is a method of executing arbitrary code in the address space of a separate live process. Before creating",
+      "description": "Adversaries may inject malicious code into a process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges. EWM injection is a method of executing arbitrary code in the address space of a separate live process. Before creati",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1663,7 +1686,7 @@
       "name": "Process Hollowing",
       "description": "Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses. Process hollowing is a method of executing arbitrary code in the address space of a separate live process. Process hollowing is commonly performed by creating a p",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1675,9 +1698,9 @@
       "id": "T1055.013",
       "url": "https://attack.mitre.org/techniques/T1055/013",
       "name": "Process Doppelgänging",
-      "description": "Adversaries may inject malicious code into process via process doppelgänging in order to evade process-based defenses as well as possibly elevate privileges. Process doppelgänging is a method of executing arbitrary code in the address space of a separate live process. Windows Tra",
+      "description": "Adversaries may inject malicious code into a process via process doppelgänging in order to evade process-based defenses as well as possibly elevate privileges. Process doppelgänging is a method of executing arbitrary code in the address space of a separate live process. Windows T",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1691,7 +1714,7 @@
       "name": "VDSO Hijacking",
       "description": "Adversaries may inject malicious code into processes via VDSO hijacking in order to evade process-based defenses as well as possibly elevate privileges. Virtual dynamic shared object (vdso) hijacking is a method of executing arbitrary code in the address space of a separate live ",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1705,7 +1728,7 @@
       "name": "ListPlanting",
       "description": "Adversaries may abuse list-view controls to inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges. ListPlanting is a method of executing arbitrary code in the address space of a separate live process.(Citatio",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -1758,9 +1781,9 @@
       ],
       "is_sub": true,
       "platforms": [
+        "Linux",
         "macOS",
-        "Windows",
-        "Linux"
+        "Windows"
       ]
     },
     {
@@ -1822,6 +1845,7 @@
       ],
       "is_sub": false,
       "platforms": [
+        "Containers",
         "ESXi",
         "IaaS",
         "Identity Provider",
@@ -1829,6 +1853,7 @@
         "macOS",
         "Network Devices",
         "Office Suite",
+        "SaaS",
         "Windows"
       ]
     },
@@ -1836,13 +1861,15 @@
       "id": "T1059.001",
       "url": "https://attack.mitre.org/techniques/T1059/001",
       "name": "PowerShell",
-      "description": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Citation: TechNet PowerShell) Adversaries can use PowerShell to perform a number of",
+      "description": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Citation: TechNet PowerShell) PowerShell can also be installed on Linux and macOS.(",
       "tactics": [
         "execution"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows"
+        "Windows",
+        "Linux",
+        "macOS"
       ]
     },
     {
@@ -2103,9 +2130,9 @@
       "id": "T1070",
       "url": "https://attack.mitre.org/techniques/T1070",
       "name": "Indicator Removal",
-      "description": "Adversaries may delete or modify artifacts generated within systems to remove evidence of their presence or hinder defenses. Various artifacts may be created by an adversary or something that can be attributed to an adversary’s actions. Typically these artifacts are used as defen",
+      "description": "Adversaries may selectively delete or modify artifacts generated to reduce indications of their presence and blend in with legitimate activity. Rather than broadly removing evidence, adversaries may target specific artifacts that appear anomalous or are likely to draw scrutiny, w",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -2119,39 +2146,12 @@
       ]
     },
     {
-      "id": "T1070.001",
-      "url": "https://attack.mitre.org/techniques/T1070/001",
-      "name": "Clear Windows Event Logs",
-      "description": "Adversaries may clear Windows Event Logs to hide the activity of an intrusion. Windows Event Logs are a record of a computer's alerts and notifications. There are three system-defined sources of events: System, Application, and Security, with five event types: Error, Warning, Inf",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Windows"
-      ]
-    },
-    {
-      "id": "T1070.002",
-      "url": "https://attack.mitre.org/techniques/T1070/002",
-      "name": "Clear Linux or Mac System Logs",
-      "description": "Adversaries may clear system logs to hide evidence of an intrusion. macOS and Linux both keep track of system or user-initiated actions via system logs. The majority of native system logging is stored under the <code>/var/log/</code> directory. Subfolders in this directory catego",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Linux",
-        "macOS"
-      ]
-    },
-    {
       "id": "T1070.003",
       "url": "https://attack.mitre.org/techniques/T1070/003",
       "name": "Clear Command History",
       "description": "In addition to clearing system logs, an adversary may clear the command history of a compromised account to conceal the actions undertaken during an intrusion. Various command interpreters keep track of the commands users type in their terminal so that users can retrace what they",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -2168,7 +2168,7 @@
       "name": "File Deletion",
       "description": "Adversaries may delete files left behind by the actions of their intrusion activity. Malware, tools, or other non-native files dropped or created on a system by an adversary (ex: [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) may leave traces to indicate to w",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -2184,7 +2184,7 @@
       "name": "Network Share Connection Removal",
       "description": "Adversaries may remove share connections that are no longer useful in order to clean up traces of their operation. Windows shared drive and [SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002) connections can be removed when no longer needed. [Net](https://at",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -2197,7 +2197,7 @@
       "name": "Timestomp",
       "description": "Adversaries may modify file time attributes to hide new files or changes to existing files. Timestomping is a technique that modifies the timestamps of a file (the modify, access, create, and change times), often to mimic files that are in the same folder and blend malicious file",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -2213,7 +2213,7 @@
       "name": "Clear Network Connection History and Configurations",
       "description": "Adversaries may clear or remove evidence of malicious network connections in order to clean up traces of their operations. Configuration settings as well as various artifacts that highlight connection history may be created on a system and/or in application logs from behaviors th",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -2229,7 +2229,7 @@
       "name": "Clear Mailbox Data",
       "description": "Adversaries may modify mail and mail application data to remove evidence of their activity. Email applications allow users and other programs to export and delete mailbox data via command line tools or use of APIs. Mail application data can be emails, email metadata, or logs gene",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -2245,14 +2245,14 @@
       "name": "Clear Persistence",
       "description": "Adversaries may clear artifacts associated with previously established persistence on a host system to remove evidence of their activity. This may involve various actions, such as removing services, deleting executables, [Modify Registry](https://attack.mitre.org/techniques/T1112",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
         "ESXi",
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -2261,14 +2261,14 @@
       "name": "Relocate Malware",
       "description": "Once a payload is delivered, adversaries may reproduce copies of the same malware on the victim system to remove evidence of their presence and/or avoid defenses. Copying malware payloads to new locations may also be combined with [File Deletion](https://attack.mitre.org/techniqu",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
         "Linux",
         "macOS",
-        "Windows",
-        "Network Devices"
+        "Network Devices",
+        "Windows"
       ]
     },
     {
@@ -2348,11 +2348,11 @@
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
         "Network Devices",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -2399,11 +2399,11 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
+        "ESXi",
         "IaaS",
         "Linux",
         "macOS",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -2432,11 +2432,11 @@
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
+        "ESXi",
         "IaaS",
         "Linux",
         "macOS",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -2445,7 +2445,7 @@
       "name": "Valid Accounts",
       "description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network a",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "privilege-escalation",
         "initial-access"
@@ -2470,23 +2470,23 @@
       "name": "Default Accounts",
       "description": "Adversaries may obtain and abuse credentials of a default account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Default accounts are those that are built-into an OS, such as the Guest or Administrator accounts on Windows systems. Def",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "privilege-escalation",
         "initial-access"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "SaaS",
+        "Containers",
+        "ESXi",
         "IaaS",
+        "Identity Provider",
         "Linux",
         "macOS",
-        "Containers",
         "Network Devices",
         "Office Suite",
-        "Identity Provider",
-        "ESXi"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -2495,7 +2495,7 @@
       "name": "Domain Accounts",
       "description": "Adversaries may obtain and abuse credentials of a domain account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.(Citation: TechNet Credential Theft) Domain accounts are those managed by Active Directory Domain Services where access and",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "privilege-escalation",
         "initial-access"
@@ -2514,19 +2514,19 @@
       "name": "Local Accounts",
       "description": "Adversaries may obtain and abuse credentials of a local account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Local accounts are those configured by an organization for use by users, remote support, services, or for administration on",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "privilege-escalation",
         "initial-access"
       ],
       "is_sub": true,
       "platforms": [
+        "Containers",
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "Containers",
         "Network Devices",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -2535,7 +2535,7 @@
       "name": "Cloud Accounts",
       "description": "Valid accounts in cloud environments may allow adversaries to perform actions to achieve Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Cloud accounts are those created and configured by an organization for use by users, remote support, services, or for ad",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "privilege-escalation",
         "initial-access"
@@ -2708,11 +2708,11 @@
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
-        "Network Devices",
-        "Windows",
         "macOS",
-        "ESXi"
+        "Network Devices",
+        "Windows"
       ]
     },
     {
@@ -2727,9 +2727,9 @@
       "platforms": [
         "ESXi",
         "Linux",
+        "macOS",
         "Network Devices",
-        "Windows",
-        "macOS"
+        "Windows"
       ]
     },
     {
@@ -2753,7 +2753,7 @@
       "id": "T1090.004",
       "url": "https://attack.mitre.org/techniques/T1090/004",
       "name": "Domain Fronting",
-      "description": "Adversaries may take advantage of routing schemes in Content Delivery Networks (CDNs) and other services which host multiple domains to obfuscate the intended destination of HTTPS traffic or traffic tunneled through HTTPS. (Citation: Fifield Blocking Resistent Communication throu",
+      "description": "Adversaries may take advantage of routing schemes in Content Delivery Networks (CDNs) and other services which host multiple domains to obfuscate the intended destination of HTTPS traffic or traffic tunneled through HTTPS.(Citation: Fifield Blocking Resistent Communication throug",
       "tactics": [
         "command-and-control"
       ],
@@ -2893,11 +2893,11 @@
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
+        "IaaS",
         "Linux",
         "macOS",
-        "IaaS",
-        "Network Devices",
-        "ESXi"
+        "Network Devices"
       ]
     },
     {
@@ -2957,8 +2957,8 @@
       "platforms": [
         "ESXi",
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -2987,10 +2987,10 @@
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -3089,16 +3089,16 @@
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "SaaS",
+        "Containers",
+        "ESXi",
         "IaaS",
+        "Identity Provider",
         "Linux",
         "macOS",
-        "Containers",
         "Network Devices",
         "Office Suite",
-        "Identity Provider",
-        "ESXi"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -3111,12 +3111,12 @@
       ],
       "is_sub": true,
       "platforms": [
+        "Identity Provider",
         "Linux",
         "macOS",
-        "Windows",
         "Network Devices",
         "Office Suite",
-        "Identity Provider"
+        "Windows"
       ]
     },
     {
@@ -3151,16 +3151,16 @@
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "SaaS",
+        "Containers",
+        "ESXi",
         "IaaS",
+        "Identity Provider",
         "Linux",
         "macOS",
-        "Containers",
         "Network Devices",
         "Office Suite",
-        "Identity Provider",
-        "ESXi"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -3174,8 +3174,8 @@
       "is_sub": false,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -3184,7 +3184,7 @@
       "name": "Modify Registry",
       "description": "Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution. Access to specific areas of the Registry depends on account permissions, with some keys requiring administrator-level access. The bui",
       "tactics": [
-        "defense-evasion",
+        "defense-impairment",
         "persistence"
       ],
       "is_sub": false,
@@ -3203,8 +3203,8 @@
       "is_sub": false,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -3246,15 +3246,15 @@
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "Office Suite"
+        "Office Suite",
+        "Windows"
       ]
     },
     {
       "id": "T1114.003",
       "url": "https://attack.mitre.org/techniques/T1114/003",
       "name": "Email Forwarding Rule",
-      "description": "Adversaries may setup email forwarding rules to collect sensitive information. Adversaries may abuse email forwarding rules to monitor the activities of a victim, steal information, and further gain intelligence on the victim or the victim’s organization to use as part of further",
+      "description": "Adversaries may set up email forwarding rules to collect sensitive information. Adversaries may abuse email forwarding rules to monitor the activities of a victim, steal information, and further gain intelligence on the victim or the victim’s organization to use as part of furthe",
       "tactics": [
         "collection"
       ],
@@ -3310,8 +3310,8 @@
       "is_sub": false,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -3356,9 +3356,9 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
+        "Linux",
         "macOS",
-        "Linux"
+        "Windows"
       ]
     },
     {
@@ -3367,7 +3367,8 @@
       "name": "Trusted Developer Utilities Proxy Execution",
       "description": "Adversaries may take advantage of trusted developer utilities to proxy execution of malicious payloads. There are many utilities used for software development related tasks that can be used to execute code in various forms to assist in development, debugging, and reverse engineer",
       "tactics": [
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": false,
       "platforms": [
@@ -3380,7 +3381,8 @@
       "name": "MSBuild",
       "description": "Adversaries may use MSBuild to proxy execution of code through a trusted Windows utility. MSBuild.exe (Microsoft Build Engine) is a software build platform used by Visual Studio. It handles XML formatted project files that define requirements for loading and building various plat",
       "tactics": [
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -3393,7 +3395,8 @@
       "name": "ClickOnce",
       "description": "Adversaries may use ClickOnce applications (.appref-ms and .application files) to proxy execution of code through a trusted Windows utility.(Citation: Burke/CISA ClickOnce BlackHat) ClickOnce is a deployment that enables a user to create self-updating Windows-based .NET applicati",
       "tactics": [
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -3406,7 +3409,8 @@
       "name": "JamPlus",
       "description": "Adversaries may use `JamPlus` to proxy the execution of a malicious script. `JamPlus` is a build utility tool for code and data build systems. It works with several popular compilers and can be used for generating workspaces in code editors such as Visual Studio.(Citation: JamPlu",
       "tactics": [
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -3438,10 +3442,10 @@
       ],
       "is_sub": false,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -3456,8 +3460,8 @@
       "platforms": [
         "ESXi",
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -3499,7 +3503,7 @@
       "name": "Access Token Manipulation",
       "description": "Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls. Windows uses access tokens to determine the ownership of a running process. A user can manipulate access tokens to make a running proce",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": false,
@@ -3513,7 +3517,7 @@
       "name": "Token Impersonation/Theft",
       "description": "Adversaries may duplicate then impersonate another user's existing token to escalate privileges and bypass access controls. For example, an adversary can duplicate an existing token using `DuplicateToken` or `DuplicateTokenEx`.(Citation: DuplicateToken function) The token can the",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -3527,7 +3531,7 @@
       "name": "Create Process with Token",
       "description": "Adversaries may create a new process with an existing token to escalate privileges and bypass access controls. Processes can be created with the token and resulting security context of another user using features such as <code>CreateProcessWithTokenW</code> and <code>runas</code>",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -3541,7 +3545,7 @@
       "name": "Make and Impersonate Token",
       "description": "Adversaries may make new tokens and impersonate users to escalate privileges and bypass access controls. For example, if an adversary has a username and password but the user is not logged onto the system the adversary can then create a logon session for the user using the `Logon",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -3555,7 +3559,7 @@
       "name": "Parent PID Spoofing",
       "description": "Adversaries may spoof the parent process identifier (PPID) of a new process to evade process-monitoring defenses or to elevate privileges. New processes are typically spawned directly from their parent, or calling, process unless explicitly specified. One way of explicitly assign",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -3567,9 +3571,9 @@
       "id": "T1134.005",
       "url": "https://attack.mitre.org/techniques/T1134/005",
       "name": "SID-History Injection",
-      "description": "Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account. SIDs are used by Windows security in both security descriptors and access tokens. (Citatio",
+      "description": "Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account. SIDs are used by Windows security in both security descriptors and access tokens.(Citation",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -3596,7 +3600,7 @@
       "id": "T1136",
       "url": "https://attack.mitre.org/techniques/T1136",
       "name": "Create Account",
-      "description": "Adversaries may create an account to maintain access to victim systems.(Citation: Symantec WastedLocker June 2020) With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that do not require persistent remote access tools t",
+      "description": "Adversaries may create an account to maintain access to victim systems.(Citation: Symantec WastedLocker June 2020) With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that does not require persistent remote access tools",
       "tactics": [
         "persistence"
       ],
@@ -3624,12 +3628,12 @@
       ],
       "is_sub": true,
       "platforms": [
+        "Containers",
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
         "Network Devices",
-        "Containers",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -3687,8 +3691,8 @@
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "Office Suite"
+        "Office Suite",
+        "Windows"
       ]
     },
     {
@@ -3751,7 +3755,7 @@
       "id": "T1137.006",
       "url": "https://attack.mitre.org/techniques/T1137/006",
       "name": "Add-ins",
-      "description": "Adversaries may abuse Microsoft Office add-ins to obtain persistence on a compromised system. Office add-ins can be used to add functionality to Office programs. (Citation: Microsoft Office Add-ins) There are different types of add-ins that can be used by the various Office produ",
+      "description": "Adversaries may abuse Microsoft Office add-ins to obtain persistence on a compromised system. Office add-ins can be used to add functionality to Office programs.(Citation: Microsoft Office Add-ins) There are different types of add-ins that can be used by the various Office produc",
       "tactics": [
         "persistence"
       ],
@@ -3767,7 +3771,7 @@
       "name": "Deobfuscate/Decode Files or Information",
       "description": "Adversaries may use [Obfuscated Files or Information](https://attack.mitre.org/techniques/T1027) to hide artifacts of an intrusion from analysis. They may require separate mechanisms to decode or deobfuscate that information depending on how they intend to use it. Methods for doi",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -3839,7 +3843,7 @@
       "id": "T1187",
       "url": "https://attack.mitre.org/techniques/T1187",
       "name": "Forced Authentication",
-      "description": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept. The Server Message Block (SMB) protocol is commonly used in Windows networks for authentication and commun",
+      "description": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept that information. The Server Message Block (SMB) protocol is commonly used in Windows networks for authenti",
       "tactics": [
         "credential-access"
       ],
@@ -3950,8 +3954,9 @@
       "name": "BITS Jobs",
       "description": "Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks. Windows Background Intelligent Transfer Service (BITS) is a low-bandwidth, asynchronous file transfer mechanism exposed through [Component Object Model](https://attack.mitre.org/tec",
       "tactics": [
-        "defense-evasion",
-        "persistence"
+        "stealth",
+        "persistence",
+        "execution"
       ],
       "is_sub": false,
       "platforms": [
@@ -3968,13 +3973,13 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
-        "SaaS",
         "IaaS",
+        "Identity Provider",
         "Linux",
         "macOS",
-        "Identity Provider",
-        "Office Suite"
+        "Office Suite",
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -4018,7 +4023,7 @@
       "name": "Indirect Command Execution",
       "description": "Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters. Various Windows utilities may be used to execute commands, possibly without invoking [cmd](https://attack.mitre.org/software/S0106). F",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -4120,7 +4125,7 @@
       "id": "T1204.005",
       "url": "https://attack.mitre.org/techniques/T1204/005",
       "name": "Malicious Library",
-      "description": "Adversaries may rely on a user installing a malicious library to facilitate execution. Threat actors may [Upload Malware](https://attack.mitre.org/techniques/T1608/001) to package managers such as NPM and PyPi, as well as to public code repositories such as GitHub. User may insta",
+      "description": "Adversaries may rely on a user installing a malicious library to facilitate execution. Threat actors may [Upload Malware](https://attack.mitre.org/techniques/T1608/001) to package managers such as NPM and PyPi, as well as to public code repositories such as GitHub. Users may inst",
       "tactics": [
         "execution"
       ],
@@ -4137,7 +4142,7 @@
       "name": "Traffic Signaling",
       "description": "Adversaries may use traffic signaling to hide open ports or other malicious functionality used for persistence or command and control. Traffic signaling involves the use of a magic value or sequence that must be sent to a system to trigger a special response, such as opening a cl",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "command-and-control"
       ],
@@ -4155,7 +4160,7 @@
       "name": "Port Knocking",
       "description": "Adversaries may use port knocking to hide open ports used for persistence or command and control. To enable a port, an adversary sends a series of attempted connections to a predefined sequence of closed ports. After the sequence is completed, opening a port is often accomplished",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "command-and-control"
       ],
@@ -4163,8 +4168,8 @@
       "platforms": [
         "Linux",
         "macOS",
-        "Windows",
-        "Network Devices"
+        "Network Devices",
+        "Windows"
       ]
     },
     {
@@ -4173,7 +4178,7 @@
       "name": "Socket Filters",
       "description": "Adversaries may attach filters to a network socket to monitor then activate backdoors used for persistence or command and control. With elevated permissions, adversaries can use features such as the `libpcap` library to open sockets and install filters to allow or disallow certai",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence",
         "command-and-control"
       ],
@@ -4190,7 +4195,7 @@
       "name": "Rogue Domain Controller",
       "description": "Adversaries may register a rogue Domain Controller to enable manipulation of Active Directory data. DCShadow may be used to create a rogue Domain Controller (DC). DCShadow is a method of manipulating Active Directory (AD) data, including objects and schemas, by registering (or re",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -4216,10 +4221,10 @@
     {
       "id": "T1211",
       "url": "https://attack.mitre.org/techniques/T1211",
-      "name": "Exploitation for Defense Evasion",
-      "description": "Adversaries may exploit a system or application vulnerability to bypass security features. Exploitation of a vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute ad",
+      "name": "Exploitation for Stealth",
+      "description": "Adversaries may exploit vulnerabilities to evade detection by hiding activity, suppressing logging, or operating within trusted or unmonitored components. Adversaries may exploit a system or application vulnerability to avoid detection while maintaining access within an environme",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -4268,7 +4273,7 @@
       "id": "T1213.001",
       "url": "https://attack.mitre.org/techniques/T1213/001",
       "name": "Confluence",
-      "description": " Adversaries may leverage Confluence repositories to mine valuable information. Often found in development environments alongside Atlassian JIRA, Confluence is generally used to store development-related documentation, however, in general may contain more diverse categories of us",
+      "description": " Adversaries may leverage Confluence repositories to mine valuable information.(Citation: Confluence Standards in Data Engineering) Often found in development environments alongside Atlassian JIRA, Confluence is generally used to store development-related documentation; however, ",
       "tactics": [
         "collection"
       ],
@@ -4281,14 +4286,14 @@
       "id": "T1213.002",
       "url": "https://attack.mitre.org/techniques/T1213/002",
       "name": "Sharepoint",
-      "description": "Adversaries may leverage the SharePoint repository as a source to mine valuable information. SharePoint will often contain useful information for an adversary to learn about the structure and functionality of the internal network and systems. For example, the following is a list ",
+      "description": "Adversaries may leverage the SharePoint repository as a source to mine valuable information.(Citation: Information architecture guidance for SharePoint Online portals) SharePoint will often contain useful information for an adversary to learn about the structure and functionality",
       "tactics": [
         "collection"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "Office Suite"
+        "Office Suite",
+        "Windows"
       ]
     },
     {
@@ -4327,8 +4332,8 @@
       ],
       "is_sub": true,
       "platforms": [
-        "SaaS",
-        "Office Suite"
+        "Office Suite",
+        "SaaS"
       ]
     },
     {
@@ -4341,11 +4346,11 @@
       ],
       "is_sub": true,
       "platforms": [
-        "Linux",
-        "Windows",
-        "macOS",
         "IaaS",
-        "SaaS"
+        "Linux",
+        "macOS",
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -4354,7 +4359,7 @@
       "name": "System Script Proxy Execution",
       "description": "Adversaries may use trusted scripts, often signed with certificates, to proxy the execution of malicious files. Several Microsoft signed scripts that have been downloaded from Microsoft or are default on Windows installations can be used to proxy execution of other files.(Citatio",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -4367,7 +4372,7 @@
       "name": "PubPrn",
       "description": "Adversaries may use PubPrn to proxy execution of malicious remote files. PubPrn.vbs is a [Visual Basic](https://attack.mitre.org/techniques/T1059/005) script that publishes a printer to Active Directory Domain Services. The script may be signed by Microsoft and is commonly execut",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4380,7 +4385,7 @@
       "name": "SyncAppvPublishingServer",
       "description": "Adversaries may abuse SyncAppvPublishingServer.vbs to proxy execution of malicious [PowerShell](https://attack.mitre.org/techniques/T1059/001) commands. SyncAppvPublishingServer.vbs is a Visual Basic script associated with how Windows virtualizes applications (Microsoft Applicati",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4408,13 +4413,13 @@
       "name": "System Binary Proxy Execution",
       "description": "Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries. Binaries used in this technique are often Microsoft-signed files, indicating that they have been either downloaded from Microsoft",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
         "Linux",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -4423,7 +4428,7 @@
       "name": "Compiled HTML File",
       "description": "Adversaries may abuse Compiled HTML files (.chm) to conceal malicious code. CHM files are commonly distributed as part of the Microsoft HTML Help system. CHM files are compressed compilations of various content such as HTML documents, images, and scripting/web related programming",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4436,7 +4441,7 @@
       "name": "Control Panel",
       "description": "Adversaries may abuse control.exe to proxy execution of malicious payloads. The Windows Control Panel process binary (control.exe) handles execution of Control Panel items, which are utilities that allow users to view and adjust computer settings. Control Panel items are register",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4447,9 +4452,9 @@
       "id": "T1218.003",
       "url": "https://attack.mitre.org/techniques/T1218/003",
       "name": "CMSTP",
-      "description": "Adversaries may abuse CMSTP to proxy execution of malicious code. The Microsoft Connection Manager Profile Installer (CMSTP.exe) is a command-line program used to install Connection Manager service profiles. (Citation: Microsoft Connection Manager Oct 2009) CMSTP.exe accepts an i",
+      "description": "Adversaries may abuse CMSTP to proxy execution of malicious code. The Microsoft Connection Manager Profile Installer (CMSTP.exe) is a command-line program used to install Connection Manager service profiles.(Citation: Microsoft Connection Manager Oct 2009) CMSTP.exe accepts an in",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4460,9 +4465,9 @@
       "id": "T1218.004",
       "url": "https://attack.mitre.org/techniques/T1218/004",
       "name": "InstallUtil",
-      "description": "Adversaries may use InstallUtil to proxy execution of code through a trusted Windows utility. InstallUtil is a command-line utility that allows for installation and uninstallation of resources by executing specific installer components specified in .NET binaries. (Citation: MSDN ",
+      "description": "Adversaries may use InstallUtil to proxy execution of code through a trusted Windows utility. InstallUtil is a command-line utility that allows for installation and uninstallation of resources by executing specific installer components specified in .NET binaries.(Citation: MSDN I",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4473,9 +4478,9 @@
       "id": "T1218.005",
       "url": "https://attack.mitre.org/techniques/T1218/005",
       "name": "Mshta",
-      "description": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility. There are several examples of different types of threats leveraging mshta.exe during initial compromise and for execution of code (Citation: Cy",
+      "description": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility. There are several examples of different types of threats leveraging mshta.exe during initial compromise and for execution of code.(Citation: Cy",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4488,7 +4493,7 @@
       "name": "Msiexec",
       "description": "Adversaries may abuse msiexec.exe to proxy execution of malicious payloads. Msiexec.exe is the command-line utility for the Windows Installer and is thus commonly associated with executing installation packages (.msi).(Citation: Microsoft msiexec) The Msiexec.exe binary may also ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4501,7 +4506,7 @@
       "name": "Odbcconf",
       "description": "Adversaries may abuse odbcconf.exe to proxy execution of malicious payloads. Odbcconf.exe is a Windows utility that allows you to configure Open Database Connectivity (ODBC) drivers and data source names.(Citation: Microsoft odbcconf.exe) The Odbcconf.exe binary may be digitally ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4514,7 +4519,7 @@
       "name": "Regsvcs/Regasm",
       "description": "Adversaries may abuse Regsvcs and Regasm to proxy execution of code through a trusted Windows utility. Regsvcs and Regasm are Windows command-line utilities that are used to register .NET [Component Object Model](https://attack.mitre.org/techniques/T1559/001) (COM) assemblies. Bo",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4527,7 +4532,7 @@
       "name": "Regsvr32",
       "description": "Adversaries may abuse Regsvr32.exe to proxy execution of malicious code. Regsvr32.exe is a command-line program used to register and unregister object linking and embedding controls, including dynamic link libraries (DLLs), on Windows systems. The Regsvr32.exe binary may also be ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4540,7 +4545,7 @@
       "name": "Rundll32",
       "description": "Adversaries may abuse rundll32.exe to proxy execution of malicious code. Using rundll32.exe, vice executing directly (i.e. [Shared Modules](https://attack.mitre.org/techniques/T1129)), may avoid triggering security tools that may not monitor execution of the rundll32.exe process ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4553,7 +4558,7 @@
       "name": "Verclsid",
       "description": "Adversaries may abuse verclsid.exe to proxy execution of malicious code. Verclsid.exe is known as the Extension CLSID Verification Host and is responsible for verifying each shell extension before they are used by Windows Explorer or the Windows Shell.(Citation: WinOSBite verclsi",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4566,7 +4571,7 @@
       "name": "Mavinject",
       "description": "Adversaries may abuse mavinject.exe to proxy execution of malicious code. Mavinject.exe is the Microsoft Application Virtualization Injector, a Windows utility that can inject code into external processes as part of Microsoft Application Virtualization (App-V).(Citation: LOLBAS M",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4579,7 +4584,7 @@
       "name": "MMC",
       "description": "Adversaries may abuse mmc.exe to proxy execution of malicious .msc files. Microsoft Management Console (MMC) is a binary that may be signed by Microsoft and is used in several ways in either its GUI or in a command prompt.(Citation: win_mmc)(Citation: what_is_mmc) MMC can be used",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4592,7 +4597,7 @@
       "name": "Electron Applications",
       "description": "Adversaries may abuse components of the Electron framework to execute malicious code. The Electron framework hosts many common applications such as Signal, Slack, and Microsoft Teams.(Citation: Electron 2) Originally developed by GitHub, Electron is a cross-platform desktop appli",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4667,7 +4672,7 @@
       "name": "XSL Script Processing",
       "description": "Adversaries may bypass application control and obscure execution of code by embedding scripts inside XSL files. Extensible Stylesheet Language (XSL) files are commonly used to describe the processing and rendering of data within XML files. To support complex operations, the XSL s",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -4680,7 +4685,7 @@
       "name": "Template Injection",
       "description": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts. For example, Microsoft’s Office Open XML (OOXML) specification defines an XML-based format for Office documents (.docx, xlsx, .pptx) to replace older",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -4693,7 +4698,7 @@
       "name": "File and Directory Permissions Modification",
       "description": "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.(Citation: Hybrid Analysis Icacls1 June 2018)(Citation: Hybrid Analysis Icacls2 May 2018) File and directory permissions are commonly managed by ACLs co",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -4706,10 +4711,10 @@
     {
       "id": "T1222.001",
       "url": "https://attack.mitre.org/techniques/T1222/001",
-      "name": "Windows File and Directory Permissions Modification",
+      "name": "Windows Permissions",
       "description": "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.(Citation: Hybrid Analysis Icacls1 June 2018)(Citation: Hybrid Analysis Icacls2 May 2018) File and directory permissions are commonly managed by ACLs co",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -4719,15 +4724,15 @@
     {
       "id": "T1222.002",
       "url": "https://attack.mitre.org/techniques/T1222/002",
-      "name": "Linux and Mac File and Directory Permissions Modification",
+      "name": "Linux and Mac Permissions",
       "description": "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.(Citation: Hybrid Analysis Icacls1 June 2018)(Citation: Hybrid Analysis Icacls2 May 2018) File and directory permissions are commonly managed by ACLs co",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
-        "macOS",
-        "Linux"
+        "Linux",
+        "macOS"
       ]
     },
     {
@@ -4736,7 +4741,7 @@
       "name": "Execution Guardrails",
       "description": "Adversaries may use execution guardrails to constrain execution or actions based on adversary supplied and environment specific conditions that are expected to be present on the target. Guardrails ensure that a payload only executes against an intended target and reduces collater",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -4752,7 +4757,7 @@
       "name": "Environmental Keying",
       "description": "Adversaries may environmentally key payloads or other features of malware to evade defenses and constraint execution to a specific target environment. Environmental keying uses cryptography to constrain execution or actions based on adversary supplied environment specific conditi",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4767,7 +4772,7 @@
       "name": "Mutual Exclusion",
       "description": "Adversaries may constrain execution or actions based on the presence of a mutex associated with malware. A mutex is a locking mechanism used to synchronize access to a resource. Only one thread or process can acquire a mutex at a given time.(Citation: Microsoft Mutexes) While loc",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -4795,7 +4800,7 @@
       "name": "Domain or Tenant Policy Modification",
       "description": "Adversaries may modify the configuration settings of a domain or identity tenant to evade defenses and/or escalate privileges in centrally managed environments. Such services provide a centralized means of managing identity resources such as devices and accounts, and often includ",
       "tactics": [
-        "defense-evasion",
+        "defense-impairment",
         "privilege-escalation"
       ],
       "is_sub": false,
@@ -4810,7 +4815,7 @@
       "name": "Group Policy Modification",
       "description": "Adversaries may modify Group Policy Objects (GPOs) to subvert the intended discretionary access controls for a domain, usually with the intention of escalating privileges on the domain. Group policy allows for centralized management of user and computer settings in Active Directo",
       "tactics": [
-        "defense-evasion",
+        "defense-impairment",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -4824,7 +4829,7 @@
       "name": "Trust Modification",
       "description": "Adversaries may add new domain trusts, modify the properties of existing domain trusts, or otherwise change the configuration of trust relationships between domains and tenants to evade defenses and/or elevate privileges.Trust details, such as whether or not user identities are f",
       "tactics": [
-        "defense-evasion",
+        "defense-impairment",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -5066,7 +5071,7 @@
       "name": "Virtualization/Sandbox Evasion",
       "description": "Adversaries may employ various means to detect and avoid virtualization and analysis environments. This may include changing behaviors based on the results of checks for the presence of artifacts indicative of a virtual machine environment (VME) or sandbox. If the adversary detec",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "discovery"
       ],
       "is_sub": false,
@@ -5082,7 +5087,7 @@
       "name": "System Checks",
       "description": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments. This may include changing behaviors based on the results of checks for the presence of artifacts indicative of a virtual machine environment (VME) or sandbox. If the adversa",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "discovery"
       ],
       "is_sub": true,
@@ -5098,14 +5103,14 @@
       "name": "User Activity Based Checks",
       "description": "Adversaries may employ various user activity checks to detect and avoid virtualization and analysis environments. This may include changing behaviors based on the results of checks for the presence of artifacts indicative of a virtual machine environment (VME) or sandbox. If the ",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "discovery"
       ],
       "is_sub": true,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -5114,7 +5119,7 @@
       "name": "Time Based Checks",
       "description": "Adversaries may employ various time-based methods to detect virtualization and analysis environments, particularly those that attempt to manipulate time mechanisms to simulate longer elapses of time. This may include enumerating time-based properties, such as uptime or the system",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "discovery"
       ],
       "is_sub": true,
@@ -5209,7 +5214,7 @@
       "id": "T1499.002",
       "url": "https://attack.mitre.org/techniques/T1499/002",
       "name": "Service Exhaustion Flood",
-      "description": "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services, however others have been targeted as well.(Citation: Arbor AnnualDoSreport Jan 2018) Web server softw",
+      "description": "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services; however, others have been targeted as well.(Citation: Arbor AnnualDoSreport Jan 2018) Web server soft",
       "tactics": [
         "impact"
       ],
@@ -5241,7 +5246,7 @@
       "id": "T1499.004",
       "url": "https://attack.mitre.org/techniques/T1499/004",
       "name": "Application or System Exploitation",
-      "description": "Adversaries may exploit software vulnerabilities that can cause an application or system to crash and deny availability to users. (Citation: Sucuri BIND9 August 2015) Some systems may automatically restart critical applications and services when crashes occur, but they can likely",
+      "description": "Adversaries may exploit software vulnerabilities that can cause an application or system to crash and deny availability to users.(Citation: Sucuri BIND9 August 2015) Some systems may automatically restart critical applications and services when crashes occur, but they can likely ",
       "tactics": [
         "impact"
       ],
@@ -5441,18 +5446,18 @@
       ],
       "is_sub": false,
       "platforms": [
-        "SaaS",
         "Containers",
         "IaaS",
+        "Identity Provider",
         "Office Suite",
-        "Identity Provider"
+        "SaaS"
       ]
     },
     {
       "id": "T1529",
       "url": "https://attack.mitre.org/techniques/T1529",
       "name": "System Shutdown/Reboot",
-      "description": "Adversaries may shutdown/reboot systems to interrupt access to, or aid in the destruction of, those systems. Operating systems may contain commands to initiate a shutdown/reboot of a machine or network device. In some cases, these commands may also be used to initiate a shutdown/",
+      "description": "Adversaries may shut down/reboot systems to interrupt access to, or aid in the destruction of, those systems. Operating systems may contain commands to initiate a shutdown/reboot of a machine or network device. In some cases, these commands may also be used to initiate a shutdown",
       "tactics": [
         "impact"
       ],
@@ -5509,11 +5514,11 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
-        "macOS",
         "Linux",
+        "macOS",
+        "Office Suite",
         "SaaS",
-        "Office Suite"
+        "Windows"
       ]
     },
     {
@@ -5522,7 +5527,7 @@
       "name": "Unused/Unsupported Cloud Regions",
       "description": "Adversaries may create cloud instances in unused geographic service regions in order to evade detection. Access is usually obtained through compromising accounts used to manage cloud infrastructure. Cloud service providers often provide infrastructure throughout the world in orde",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -5571,10 +5576,10 @@
       "is_sub": false,
       "platforms": [
         "Linux",
+        "macOS",
         "Office Suite",
         "SaaS",
-        "Windows",
-        "macOS"
+        "Windows"
       ]
     },
     {
@@ -5583,15 +5588,15 @@
       "name": "Pre-OS Boot",
       "description": "Adversaries may abuse Pre-OS Boot mechanisms as a way to establish persistence on a system. During the booting process of a computer, firmware and various startup services are loaded before the operating system. These programs control flow of execution before the operating system",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence"
       ],
       "is_sub": false,
       "platforms": [
         "Linux",
+        "macOS",
         "Network Devices",
-        "Windows",
-        "macOS"
+        "Windows"
       ]
     },
     {
@@ -5600,13 +5605,13 @@
       "name": "System Firmware",
       "description": "Adversaries may modify system firmware to persist on systems.The BIOS (Basic Input/Output System) and The Unified Extensible Firmware Interface (UEFI) or Extensible Firmware Interface (EFI) are examples of system firmware that operate as the software interface between the operati",
       "tactics": [
-        "persistence",
-        "defense-evasion"
+        "stealth",
+        "persistence"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "Network Devices"
+        "Network Devices",
+        "Windows"
       ]
     },
     {
@@ -5615,8 +5620,8 @@
       "name": "Component Firmware",
       "description": "Adversaries may modify component firmware to persist on systems. Some adversaries may employ sophisticated means to compromise computer components and install malicious firmware that will execute adversary code outside of the operating system and main system firmware or BIOS. Thi",
       "tactics": [
-        "persistence",
-        "defense-evasion"
+        "stealth",
+        "persistence"
       ],
       "is_sub": true,
       "platforms": [
@@ -5631,8 +5636,8 @@
       "name": "Bootkit",
       "description": "Adversaries may use bootkits to persist on systems. A bootkit is a malware variant that modifies the boot sectors of a hard drive, allowing malicious code to execute before a computer's operating system has loaded. Bootkits reside at a layer below the operating system and may mak",
       "tactics": [
-        "persistence",
-        "defense-evasion"
+        "stealth",
+        "persistence"
       ],
       "is_sub": true,
       "platforms": [
@@ -5644,9 +5649,9 @@
       "id": "T1542.004",
       "url": "https://attack.mitre.org/techniques/T1542/004",
       "name": "ROMMONkit",
-      "description": "Adversaries may abuse the ROM Monitor (ROMMON) by loading an unauthorized firmware with adversary code to provide persistent access and manipulate device behavior that is difficult to detect. (Citation: Cisco Synful Knock Evolution)(Citation: Cisco Blog Legacy Device Attacks) ROM",
+      "description": "Adversaries may abuse the ROM Monitor (ROMMON) by loading an unauthorized firmware with adversary code to provide persistent access and manipulate device behavior that is difficult to detect.(Citation: Cisco Synful Knock Evolution)(Citation: Cisco Blog Legacy Device Attacks) ROMM",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence"
       ],
       "is_sub": true,
@@ -5660,7 +5665,7 @@
       "name": "TFTP Boot",
       "description": "Adversaries may abuse netbooting to load an unauthorized network device operating system from a Trivial File Transfer Protocol (TFTP) server. TFTP boot (netbooting) is commonly used by network administrators to load configuration-controlled network device images from a centralize",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "persistence"
       ],
       "is_sub": true,
@@ -5679,10 +5684,10 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
-        "macOS",
+        "Containers",
         "Linux",
-        "Containers"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -5998,8 +6003,8 @@
       "is_sub": true,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -6250,10 +6255,9 @@
       "id": "T1548",
       "url": "https://attack.mitre.org/techniques/T1548",
       "name": "Abuse Elevation Control Mechanism",
-      "description": "Adversaries may circumvent mechanisms designed to control elevate privileges to gain higher-level permissions. Most modern systems contain native elevation control mechanisms that are intended to limit privileges that a user can perform on a machine. Authorization has to be grant",
+      "description": "Adversaries may circumvent mechanisms designed to control privilege elevation to gain higher-level permissions. Most modern systems contain native elevation control mechanisms that are intended to limit privileges that a user can perform on a machine. Authorization has to be gran",
       "tactics": [
-        "privilege-escalation",
-        "defense-evasion"
+        "privilege-escalation"
       ],
       "is_sub": false,
       "platforms": [
@@ -6271,8 +6275,7 @@
       "name": "Setuid and Setgid",
       "description": "An adversary may abuse configurations where an application has the setuid or setgid bits set in order to get code running in a different (and possibly more privileged) user’s context. On Linux or macOS, when the setuid or setgid bits are set for an application binary, the applica",
       "tactics": [
-        "privilege-escalation",
-        "defense-evasion"
+        "privilege-escalation"
       ],
       "is_sub": true,
       "platforms": [
@@ -6284,10 +6287,9 @@
       "id": "T1548.002",
       "url": "https://attack.mitre.org/techniques/T1548/002",
       "name": "Bypass User Account Control",
-      "description": "Adversaries may bypass UAC mechanisms to elevate process privileges on system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by",
+      "description": "Adversaries may bypass UAC mechanisms to elevate process privileges on a system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly ",
       "tactics": [
-        "privilege-escalation",
-        "defense-evasion"
+        "privilege-escalation"
       ],
       "is_sub": true,
       "platforms": [
@@ -6300,8 +6302,7 @@
       "name": "Sudo and Sudo Caching",
       "description": "Adversaries may perform sudo caching and/or use the sudoers file to elevate privileges. Adversaries may do this to execute commands as other users or spawn processes with higher privileges. Within Linux and MacOS systems, sudo (sometimes referred to as \"superuser do\") allows user",
       "tactics": [
-        "privilege-escalation",
-        "defense-evasion"
+        "privilege-escalation"
       ],
       "is_sub": true,
       "platforms": [
@@ -6315,8 +6316,7 @@
       "name": "Elevated Execution with Prompt",
       "description": "Adversaries may leverage the <code>AuthorizationExecuteWithPrivileges</code> API to escalate privileges by prompting the user for credentials.(Citation: AppleDocs AuthorizationExecuteWithPrivileges) The purpose of this API is to give application developers an easy way to perform ",
       "tactics": [
-        "privilege-escalation",
-        "defense-evasion"
+        "privilege-escalation"
       ],
       "is_sub": true,
       "platforms": [
@@ -6329,8 +6329,7 @@
       "name": "Temporary Elevated Cloud Access",
       "description": "Adversaries may abuse permission configurations that allow them to gain temporarily elevated access to cloud resources. Many cloud environments allow administrators to grant user or service accounts permission to request just-in-time access to roles, impersonate other accounts, p",
       "tactics": [
-        "privilege-escalation",
-        "defense-evasion"
+        "privilege-escalation"
       ],
       "is_sub": true,
       "platforms": [
@@ -6345,7 +6344,6 @@
       "name": "TCC Manipulation",
       "description": "Adversaries can manipulate or abuse the Transparency, Consent, & Control (TCC) service or database to grant malicious executables elevated permissions. TCC is a Privacy & Security macOS control mechanism used to determine if the running process has permission to access the data o",
       "tactics": [
-        "defense-evasion",
         "privilege-escalation"
       ],
       "is_sub": true,
@@ -6359,18 +6357,17 @@
       "name": "Use Alternate Authentication Material",
       "description": "Adversaries may use alternate authentication material, such as password hashes, Kerberos tickets, and application access tokens, in order to move laterally within an environment and bypass normal system access controls. Authentication processes generally require a valid identity ",
       "tactics": [
-        "defense-evasion",
         "lateral-movement"
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
-        "SaaS",
-        "IaaS",
         "Containers",
+        "IaaS",
         "Identity Provider",
+        "Linux",
         "Office Suite",
-        "Linux"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -6379,16 +6376,15 @@
       "name": "Application Access Token",
       "description": "Adversaries may use stolen application access tokens to bypass the typical authentication process and access restricted accounts, information, or services on remote systems. These tokens are typically stolen from users or services and used in lieu of login credentials. Applicatio",
       "tactics": [
-        "defense-evasion",
         "lateral-movement"
       ],
       "is_sub": true,
       "platforms": [
-        "SaaS",
         "Containers",
         "IaaS",
+        "Identity Provider",
         "Office Suite",
-        "Identity Provider"
+        "SaaS"
       ]
     },
     {
@@ -6397,7 +6393,6 @@
       "name": "Pass the Hash",
       "description": "Adversaries may “pass the hash” using stolen password hashes to move laterally within an environment, bypassing normal system access controls. Pass the hash (PtH) is a method of authenticating as a user without having access to the user's cleartext password. This method bypasses ",
       "tactics": [
-        "defense-evasion",
         "lateral-movement"
       ],
       "is_sub": true,
@@ -6411,7 +6406,6 @@
       "name": "Pass the Ticket",
       "description": "Adversaries may “pass the ticket” using stolen Kerberos tickets to move laterally within an environment, bypassing normal system access controls. Pass the ticket (PtT) is a method of authenticating to a system using Kerberos tickets without having access to an account's password.",
       "tactics": [
-        "defense-evasion",
         "lateral-movement"
       ],
       "is_sub": true,
@@ -6425,14 +6419,13 @@
       "name": "Web Session Cookie",
       "description": "Adversaries can use stolen session cookies to authenticate to web applications and services. This technique bypasses some multi-factor authentication protocols since the session is already authenticated.(Citation: Pass The Cookie) Authentication cookies are commonly used in web a",
       "tactics": [
-        "defense-evasion",
         "lateral-movement"
       ],
       "is_sub": true,
       "platforms": [
-        "SaaS",
         "IaaS",
-        "Office Suite"
+        "Office Suite",
+        "SaaS"
       ]
     },
     {
@@ -6576,13 +6569,13 @@
       "name": "Subvert Trust Controls",
       "description": "Adversaries may undermine security controls that will either warn users of untrusted activity or prevent execution of untrusted programs. Operating systems and security products may contain mechanisms to identify programs or websites as possessing some level of trust. Examples of",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
+        "Linux",
         "macOS",
-        "Linux"
+        "Windows"
       ]
     },
     {
@@ -6591,7 +6584,7 @@
       "name": "Gatekeeper Bypass",
       "description": "Adversaries may modify file attributes and subvert Gatekeeper functionality to evade user prompts and execute untrusted programs. Gatekeeper is a set of technologies that act as layer of Apple’s security model to ensure only trusted applications are executed on a host. Gatekeeper",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -6602,9 +6595,9 @@
       "id": "T1553.002",
       "url": "https://attack.mitre.org/techniques/T1553/002",
       "name": "Code Signing",
-      "description": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools. Code signing provides a level of authenticity on a binary from the developer and a guarantee that the binary has not been tampered with. (Citation: Wikipedia Code Signing) The certifi",
+      "description": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools. Code signing provides a level of authenticity on a binary from the developer and a guarantee that the binary has not been tampered with.(Citation: Wikipedia Code Signing) The certific",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -6616,9 +6609,9 @@
       "id": "T1553.003",
       "url": "https://attack.mitre.org/techniques/T1553/003",
       "name": "SIP and Trust Provider Hijacking",
-      "description": "Adversaries may tamper with SIP and trust provider components to mislead the operating system and application control tools when conducting signature validation checks. In user mode, Windows Authenticode (Citation: Microsoft Authenticode) digital signatures are used to verify a f",
+      "description": "Adversaries may tamper with SIP and trust provider components to mislead the operating system and application control tools when conducting signature validation checks. In user mode, Windows Authenticode(Citation: Microsoft Authenticode) digital signatures are used to verify a fi",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -6631,7 +6624,7 @@
       "name": "Install Root Certificate",
       "description": "Adversaries may install a root certificate on a compromised system to avoid warnings when connecting to adversary controlled web servers. Root certificates are used in public key cryptography to identify a root certificate authority (CA). When a root certificate is installed, the",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -6646,7 +6639,7 @@
       "name": "Mark-of-the-Web Bypass",
       "description": "Adversaries may abuse specific file formats to subvert Mark-of-the-Web (MOTW) controls. In Windows, when files are downloaded from the Internet, they are tagged with a hidden NTFS Alternate Data Stream (ADS) named <code>Zone.Identifier</code> with a specific value known as the MO",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -6659,12 +6652,12 @@
       "name": "Code Signing Policy Modification",
       "description": "Adversaries may modify code signing policies to enable execution of unsigned or self-signed code. Code signing provides a level of authenticity on a program from a developer and a guarantee that the program has not been tampered with. Security controls can include enforcement mec",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -6677,10 +6670,10 @@
       ],
       "is_sub": false,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -6788,20 +6781,20 @@
       "name": "Modify Authentication Process",
       "description": "Adversaries may modify authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts. The authentication process is handled by mechanisms, such as the Local Security Authentication Server (LSASS) process and the Security Acc",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
+        "IaaS",
+        "Identity Provider",
         "Linux",
         "macOS",
         "Network Devices",
-        "IaaS",
-        "SaaS",
         "Office Suite",
-        "Identity Provider"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -6810,9 +6803,9 @@
       "name": "Domain Controller Authentication",
       "description": "Adversaries may patch the authentication process on a domain controller to bypass the typical authentication mechanisms and enable access to accounts. Malware may be used to inject false credentials into the authentication process on a domain controller with the intent of creatin",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
@@ -6825,9 +6818,9 @@
       "name": "Password Filter DLL",
       "description": "Adversaries may register malicious password filter dynamic link libraries (DLLs) into the authentication process to acquire user credentials as they are validated. Windows password filters are password policy enforcement mechanisms for both domain and local accounts. Filters are ",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
@@ -6840,9 +6833,9 @@
       "name": "Pluggable Authentication Modules",
       "description": "Adversaries may modify pluggable authentication modules (PAM) to access user credentials or enable otherwise unwarranted access to accounts. PAM is a modular system of configuration files, libraries, and executable files which guide authentication for many services. The most comm",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
@@ -6856,9 +6849,9 @@
       "name": "Network Device Authentication",
       "description": "Adversaries may use [Patch System Image](https://attack.mitre.org/techniques/T1601/001) to hard code a password in the operating system, thus bypassing of native authentication mechanisms for local accounts on network devices. [Modify System Image](https://attack.mitre.org/techni",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
@@ -6871,9 +6864,9 @@
       "name": "Reversible Encryption",
       "description": "An adversary may abuse Active Directory authentication encryption properties to gain access to credentials on Windows systems. The <code>AllowReversiblePasswordEncryption</code> property specifies whether reversible password encryption for an account is enabled or disabled. By de",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
@@ -6886,19 +6879,19 @@
       "name": "Multi-Factor Authentication",
       "description": "Adversaries may disable or modify multi-factor authentication (MFA) mechanisms to enable persistent access to compromised accounts. Once adversaries have gained access to a network by either compromising an account lacking MFA or by employing an MFA bypass method such as [Multi-F",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "SaaS",
         "IaaS",
+        "Identity Provider",
         "Linux",
         "macOS",
         "Office Suite",
-        "Identity Provider"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -6907,17 +6900,17 @@
       "name": "Hybrid Identity",
       "description": "Adversaries may patch, modify, or otherwise backdoor cloud authentication processes that are tied to on-premises user identities in order to bypass typical authentication mechanisms, access credentials, and enable persistent access to accounts. Many organizations maintain hybrid ",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "SaaS",
         "IaaS",
+        "Identity Provider",
         "Office Suite",
-        "Identity Provider"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -6926,9 +6919,9 @@
       "name": "Network Provider DLL",
       "description": "Adversaries may register malicious network provider dynamic link libraries (DLLs) to capture cleartext user credentials during the authentication process. Network provider DLLs allow Windows to interface with specific network protocols and can also support add-on credential manag",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
@@ -6941,9 +6934,9 @@
       "name": "Conditional Access Policies",
       "description": "Adversaries may disable or modify conditional access policies to enable persistent access to compromised accounts. Conditional access policies are additional verifications used by identity providers and identity and access management systems to determine whether a user should be ",
       "tactics": [
-        "credential-access",
-        "defense-evasion",
-        "persistence"
+        "defense-impairment",
+        "persistence",
+        "credential-access"
       ],
       "is_sub": true,
       "platforms": [
@@ -6971,8 +6964,8 @@
     {
       "id": "T1557.001",
       "url": "https://attack.mitre.org/techniques/T1557/001",
-      "name": "LLMNR/NBT-NS Poisoning and SMB Relay",
-      "description": "By responding to LLMNR/NBT-NS network traffic, adversaries may spoof an authoritative source for name resolution to force communication with an adversary controlled system. This activity may be used to collect or relay authentication materials. Link-Local Multicast Name Resolutio",
+      "name": "Name Resolution Poisoning and SMB Relay",
+      "description": "By responding to LLMNR/NBT-NS/mDNS network traffic, adversaries may spoof an authoritative source for name resolution to force communication with an adversary controlled system.(Citation: BlackCat ransomware) This activity may be used to collect or relay authentication materials.",
       "tactics": [
         "credential-access",
         "collection"
@@ -7038,9 +7031,9 @@
       ],
       "is_sub": false,
       "platforms": [
-        "Windows",
         "Linux",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -7197,7 +7190,7 @@
       "id": "T1560.002",
       "url": "https://attack.mitre.org/techniques/T1560/002",
       "name": "Archive via Library",
-      "description": "An adversary may compress or encrypt data that is collected prior to exfiltration using 3rd party libraries. Many libraries exist that can archive data, including [Python](https://attack.mitre.org/techniques/T1059/006) rarfile (Citation: PyPI RAR), libzip (Citation: libzip), and ",
+      "description": "An adversary may compress or encrypt data that is collected prior to exfiltration using 3rd party libraries. Many libraries exist that can archive data, including [Python](https://attack.mitre.org/techniques/T1059/006) rarfile,(Citation: PyPI RAR) libzip,(Citation: libzip) and zl",
       "tactics": [
         "collection"
       ],
@@ -7250,9 +7243,9 @@
       "is_sub": true,
       "platforms": [
         "Linux",
+        "macOS",
         "Network Devices",
-        "Windows",
-        "macOS"
+        "Windows"
       ]
     },
     {
@@ -7267,208 +7260,8 @@
       "platforms": [
         "Linux",
         "macOS",
-        "Windows",
-        "Network Devices"
-      ]
-    },
-    {
-      "id": "T1562",
-      "url": "https://attack.mitre.org/techniques/T1562",
-      "name": "Impair Defenses",
-      "description": "Adversaries may maliciously modify components of a victim environment in order to hinder or disable defensive mechanisms. This not only involves impairing preventative defenses, such as firewalls and anti-virus, but also detection capabilities that defenders can use to audit acti",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": false,
-      "platforms": [
-        "Windows",
-        "IaaS",
-        "Linux",
-        "macOS",
-        "Containers",
-        "Network Devices",
-        "Identity Provider",
-        "Office Suite",
-        "ESXi"
-      ]
-    },
-    {
-      "id": "T1562.001",
-      "url": "https://attack.mitre.org/techniques/T1562/001",
-      "name": "Disable or Modify Tools",
-      "description": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities. This may take many forms, such as killing security software processes or services, modifying / deleting Registry keys or configuration files so that tools do no",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Containers",
-        "IaaS",
-        "Linux",
-        "macOS",
         "Network Devices",
         "Windows"
-      ]
-    },
-    {
-      "id": "T1562.002",
-      "url": "https://attack.mitre.org/techniques/T1562/002",
-      "name": "Disable Windows Event Logging",
-      "description": "Adversaries may disable Windows event logging to limit data that can be leveraged for detections and audits. Windows event logs record user and system activity such as login attempts, process creation, and much more.(Citation: Windows Log Events) This data is used by security too",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Windows"
-      ]
-    },
-    {
-      "id": "T1562.003",
-      "url": "https://attack.mitre.org/techniques/T1562/003",
-      "name": "Impair Command History Logging",
-      "description": "Adversaries may impair command history logging to hide commands they run on a compromised system. Various command interpreters keep track of the commands users type in their terminal so that users can retrace what they've done. On Linux and macOS, command history is tracked in a ",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "ESXi",
-        "Linux",
-        "macOS",
-        "Network Devices",
-        "Windows"
-      ]
-    },
-    {
-      "id": "T1562.004",
-      "url": "https://attack.mitre.org/techniques/T1562/004",
-      "name": "Disable or Modify System Firewall",
-      "description": "Adversaries may disable or modify system firewalls in order to bypass controls limiting network usage. Changes could be disabling the entire mechanism as well as adding, deleting, or modifying particular rules. This can be done numerous ways depending on the operating system, inc",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "ESXi",
-        "Linux",
-        "macOS",
-        "Network Devices",
-        "Windows"
-      ]
-    },
-    {
-      "id": "T1562.006",
-      "url": "https://attack.mitre.org/techniques/T1562/006",
-      "name": "Indicator Blocking",
-      "description": "An adversary may attempt to block indicators or events typically captured by sensors from being gathered and analyzed. This could include maliciously redirecting(Citation: Microsoft Lamin Sept 2017) or even disabling host-based sensors, such as Event Tracing for Windows (ETW)(Cit",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Windows",
-        "macOS",
-        "Linux",
-        "ESXi"
-      ]
-    },
-    {
-      "id": "T1562.007",
-      "url": "https://attack.mitre.org/techniques/T1562/007",
-      "name": "Disable or Modify Cloud Firewall",
-      "description": "Adversaries may disable or modify a firewall within a cloud environment to bypass controls that limit access to cloud resources. Cloud firewalls are separate from system firewalls that are described in [Disable or Modify System Firewall](https://attack.mitre.org/techniques/T1562/",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "IaaS"
-      ]
-    },
-    {
-      "id": "T1562.008",
-      "url": "https://attack.mitre.org/techniques/T1562/008",
-      "name": "Disable or Modify Cloud Logs",
-      "description": "An adversary may disable or modify cloud logging capabilities and integrations to limit what data is collected on their activities and avoid detection. Cloud environments allow for collection and analysis of audit and application logs that provide insight into what activities a u",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "IaaS",
-        "SaaS",
-        "Office Suite",
-        "Identity Provider"
-      ]
-    },
-    {
-      "id": "T1562.009",
-      "url": "https://attack.mitre.org/techniques/T1562/009",
-      "name": "Safe Mode Boot",
-      "description": "Adversaries may abuse Windows safe mode to disable endpoint defenses. Safe mode starts up the Windows operating system with a limited set of drivers and services. Third-party security software such as endpoint detection and response (EDR) tools may not start after booting Windows",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Windows"
-      ]
-    },
-    {
-      "id": "T1562.010",
-      "url": "https://attack.mitre.org/techniques/T1562/010",
-      "name": "Downgrade Attack",
-      "description": "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls. Downgrade attacks typically take advantage of a system’s backward compatibility to force it into less secure modes of operation. Adve",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Windows",
-        "Linux",
-        "macOS"
-      ]
-    },
-    {
-      "id": "T1562.011",
-      "url": "https://attack.mitre.org/techniques/T1562/011",
-      "name": "Spoof Security Alerting",
-      "description": "Adversaries may spoof security alerting from tools, presenting false evidence to impair defenders’ awareness of malicious activity.(Citation: BlackBasta) Messages produced by defensive tools contain information about potential security events as well as the functioning status of ",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Windows",
-        "macOS",
-        "Linux"
-      ]
-    },
-    {
-      "id": "T1562.012",
-      "url": "https://attack.mitre.org/techniques/T1562/012",
-      "name": "Disable or Modify Linux Audit System",
-      "description": "Adversaries may disable or modify the Linux audit system to hide malicious activity and avoid detection. Linux admins use the Linux Audit system to track security-relevant information on a system. The Linux Audit system operates at the kernel-level and maintains event logs on app",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Linux"
-      ]
-    },
-    {
-      "id": "T1562.013",
-      "url": "https://attack.mitre.org/techniques/T1562/013",
-      "name": "Disable or Modify Network Device Firewall",
-      "description": "Adversaries may disable network device-based firewall mechanisms entirely or add, delete, or modify particular rules in order to bypass controls limiting network usage. Modifying or disabling a network firewall may enable adversary C2 communications, lateral movement, and/or data",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": true,
-      "platforms": [
-        "Network Devices"
       ]
     },
     {
@@ -7519,15 +7312,15 @@
       "name": "Hide Artifacts",
       "description": "Adversaries may attempt to hide artifacts associated with their behaviors to evade detection. Operating systems may have features to hide various artifacts, such as important system files and administrative task execution, to avoid disrupting user work environments and prevent us",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
+        "ESXi",
         "Linux",
-        "Office Suite",
-        "Windows",
         "macOS",
-        "ESXi"
+        "Office Suite",
+        "Windows"
       ]
     },
     {
@@ -7536,13 +7329,13 @@
       "name": "Hidden Files and Directories",
       "description": "Adversaries may set files and directories to be hidden to evade detection mechanisms. To prevent normal users from accidentally changing special files on a system, most operating systems have the concept of a ‘hidden’ file. These files don’t show up when a user browses the file s",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -7551,13 +7344,13 @@
       "name": "Hidden Users",
       "description": "Adversaries may use hidden users to hide the presence of user accounts they create or modify. Administrators may want to hide users when there are many user accounts on a given system or if they want to hide their administrative or other management accounts from other users. In m",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
+        "Linux",
         "macOS",
-        "Windows",
-        "Linux"
+        "Windows"
       ]
     },
     {
@@ -7566,7 +7359,7 @@
       "name": "Hidden Window",
       "description": "Adversaries may use hidden windows to conceal malicious activity from the plain sight of users. In some cases, windows that would typically be displayed when an application carries out an operation can be hidden. This may be utilized by system administrators to avoid disrupting u",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7579,9 +7372,9 @@
       "id": "T1564.004",
       "url": "https://attack.mitre.org/techniques/T1564/004",
       "name": "NTFS File Attributes",
-      "description": "Adversaries may use NTFS file attributes to hide their malicious data in order to evade detection. Every New Technology File System (NTFS) formatted partition contains a Master File Table (MFT) that maintains a record for every file/directory on the partition. (Citation: SpectorO",
+      "description": "Adversaries may use NTFS file attributes to hide their malicious data in order to evade detection. Every New Technology File System (NTFS) formatted partition contains a Master File Table (MFT) that maintains a record for every file/directory on the partition.(Citation: SpectorOp",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7594,7 +7387,7 @@
       "name": "Hidden File System",
       "description": "Adversaries may use a hidden file system to conceal malicious activity from users and security tools. File systems provide a structure to store and access data from physical storage. Typically, a user engages with a file system through applications that allow them to access files",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7609,14 +7402,14 @@
       "name": "Run Virtual Instance",
       "description": "Adversaries may carry out malicious operations using a virtual instance to avoid detection. A wide variety of virtualization technologies exist that allow for the emulation of a computer or computing environment. By running malicious code inside of a virtual instance, adversaries",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -7625,13 +7418,13 @@
       "name": "VBA Stomping",
       "description": "Adversaries may hide malicious Visual Basic for Applications (VBA) payloads embedded within MS Office documents by replacing the VBA source code with benign data.(Citation: FireEye VBA stomp Feb 2020) MS Office documents with embedded VBA content store source code inside of modul",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
         "Linux",
-        "Windows",
-        "macOS"
+        "macOS",
+        "Windows"
       ]
     },
     {
@@ -7640,7 +7433,7 @@
       "name": "Email Hiding Rules",
       "description": "Adversaries may use email rules to hide inbound emails in a compromised user's mailbox. Many email clients allow users to create inbox rules for various email functions, including moving emails to other folders, marking emails as read, or deleting emails. Rules may be created or ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7656,7 +7449,7 @@
       "name": "Resource Forking",
       "description": "Adversaries may abuse resource forks to hide malicious code or executables to evade detection and bypass security applications. A resource fork provides applications a structured way to store resources such as thumbnail images, menu definitions, icons, dialog boxes, and code.(Cit",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7669,7 +7462,7 @@
       "name": "Process Argument Spoofing",
       "description": "Adversaries may attempt to hide process command-line arguments by overwriting process memory. Process command-line arguments are stored in the process environment block (PEB), a data structure used by Windows to store various information about/used by a process. The PEB includes ",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7682,7 +7475,7 @@
       "name": "Ignore Process Interrupts",
       "description": "Adversaries may evade defensive mechanisms by executing commands that hide from process interrupt signals. Many operating systems use signals to deliver messages to control process behavior. Command interpreters often include specific commands/flags that ignore errors and other h",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7697,7 +7490,7 @@
       "name": "File/Path Exclusions",
       "description": "Adversaries may attempt to hide their file-based artifacts by writing them to specific folders or file names excluded from antivirus (AV) scanning and other defensive capabilities. AV and other file-based scanners often include exclusions to optimize performance as well as ease i",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7712,7 +7505,7 @@
       "name": "Bind Mounts",
       "description": "Adversaries may abuse bind mounts on file structures to hide their activity and artifacts from native utilities. A bind mount maps a directory or file from one location on the filesystem to another, similar to a shortcut on Windows. It’s commonly used to provide access to specifi",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7725,7 +7518,7 @@
       "name": "Extended Attributes",
       "description": "Adversaries may abuse extended attributes (xattrs) on macOS and Linux to hide their malicious data in order to evade detection. Extended attributes are key-value pairs of file and directory metadata used by both macOS and Linux. They are not visible through standard tools like `F",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": true,
       "platforms": [
@@ -7897,16 +7690,16 @@
       "id": "T1567.001",
       "url": "https://attack.mitre.org/techniques/T1567/001",
       "name": "Exfiltration to Code Repository",
-      "description": "Adversaries may exfiltrate data to a code repository rather than over their primary command and control channel. Code repositories are often accessible via an API (ex: https://api.github.com). Access to these APIs are often over HTTPS, which gives the adversary an additional leve",
+      "description": "Adversaries may exfiltrate data to a code repository rather than over their primary command and control channel. Code repositories are often accessible via an API (ex: https://api.github.com). Access to these APIs is often over HTTPS, which gives the adversary an additional level",
       "tactics": [
         "exfiltration"
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -7951,12 +7744,12 @@
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
-        "macOS",
+        "ESXi",
         "Linux",
-        "SaaS",
+        "macOS",
         "Office Suite",
-        "ESXi"
+        "SaaS",
+        "Windows"
       ]
     },
     {
@@ -7969,10 +7762,10 @@
       ],
       "is_sub": false,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -8001,26 +7794,26 @@
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
       "id": "T1568.003",
       "url": "https://attack.mitre.org/techniques/T1568/003",
       "name": "DNS Calculation",
-      "description": "Adversaries may perform calculations on addresses returned in DNS results to determine which port and IP address to use for command and control, rather than relying on a predetermined port number or the actual returned IP address. A IP and/or port number calculation can be used t",
+      "description": "Adversaries may perform calculations on addresses returned in DNS results to determine which port and IP address to use for command and control, rather than relying on a predetermined port number or the actual returned IP address. An IP and/or port number calculation can be used ",
       "tactics": [
         "command-and-control"
       ],
       "is_sub": true,
       "platforms": [
+        "ESXi",
         "Linux",
         "macOS",
-        "Windows",
-        "ESXi"
+        "Windows"
       ]
     },
     {
@@ -8097,7 +7890,7 @@
       "id": "T1571",
       "url": "https://attack.mitre.org/techniques/T1571",
       "name": "Non-Standard Port",
-      "description": "Adversaries may communicate using a protocol and port pairing that are typically not associated. For example, HTTPS over port 8088(Citation: Symantec Elfin Mar 2019) or port 587(Citation: Fortinet Agent Tesla April 2018) as opposed to the traditional port 443. Adversaries may mak",
+      "description": "Adversaries may communicate using a protocol and port pairing that are typically not associated (for example, HTTPS over port 8088(Citation: Symantec Elfin Mar 2019) or port 587(Citation: Fortinet Agent Tesla April 2018) as opposed to the traditional port 443). Adversaries may ma",
       "tactics": [
         "command-and-control"
       ],
@@ -8182,9 +7975,8 @@
       "name": "Hijack Execution Flow",
       "description": "Adversaries may execute their own malicious payloads by hijacking the way operating systems run programs. Hijacking execution flow can be for the purposes of persistence, since this hijacked execution may reoccur over time. Adversaries may also use these mechanisms to elevate pri",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": false,
       "platforms": [
@@ -8199,9 +7991,8 @@
       "name": "DLL",
       "description": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses. DLLs are libraries that contain code and data that can be simultaneously utilized by multiple programs. While DLLs are not malicious by nature, they c",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8214,9 +8005,8 @@
       "name": "Dylib Hijacking",
       "description": "Adversaries may execute their own payloads by placing a malicious dynamic library (dylib) with an expected name in a path a victim application searches at runtime. The dynamic loader will try to find the dylibs based on the sequential order of the search paths. Paths to dylibs ma",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8229,9 +8019,8 @@
       "name": "Executable Installer File Permissions Weakness",
       "description": "Adversaries may execute their own malicious payloads by hijacking the binaries used by an installer. These processes may automatically execute specific binaries as part of their functionality or to perform other actions. If the permissions on the file system directory containing ",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8244,9 +8033,8 @@
       "name": "Dynamic Linker Hijacking",
       "description": "Adversaries may execute their own malicious payloads by hijacking environment variables the dynamic linker uses to load shared libraries. During the execution preparation phase of a program, the dynamic linker loads specified absolute paths of shared libraries from various enviro",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8260,15 +8048,14 @@
       "name": "Path Interception by PATH Environment Variable",
       "description": "Adversaries may execute their own malicious payloads by hijacking environment variables used to load libraries. The PATH environment variable contains a list of directories (User and System) that the OS searches sequentially through in search of the binary that was called from a ",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
-        "Windows",
+        "Linux",
         "macOS",
-        "Linux"
+        "Windows"
       ]
     },
     {
@@ -8277,9 +8064,8 @@
       "name": "Path Interception by Search Order Hijacking",
       "description": "Adversaries may execute their own malicious payloads by hijacking the search order used to load other programs. Because some programs do not call other programs using the full path, adversaries may place their own file in the directory where the calling program is located, causin",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8292,9 +8078,8 @@
       "name": "Path Interception by Unquoted Path",
       "description": "Adversaries may execute their own malicious payloads by hijacking vulnerable file path references. Adversaries can take advantage of paths that lack surrounding quotations by placing an executable in a higher level directory within the path, so that Windows will choose the advers",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8307,9 +8092,8 @@
       "name": "Services File Permissions Weakness",
       "description": "Adversaries may execute their own malicious payloads by hijacking the binaries used by services. Adversaries may use flaws in the permissions of Windows services to replace the binary that is executed upon service start. These service processes may automatically execute specific ",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8322,9 +8106,8 @@
       "name": "Services Registry Permissions Weakness",
       "description": "Adversaries may execute their own malicious payloads by hijacking the Registry entries used by services. Flaws in the permissions for Registry keys related to services can allow adversaries to redirect the originally specified executable to one they control, launching their own c",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8337,9 +8120,8 @@
       "name": "COR_PROFILER",
       "description": "Adversaries may leverage the COR_PROFILER environment variable to hijack the execution flow of programs that load the .NET CLR. The COR_PROFILER is a .NET Framework feature which allows developers to specify an unmanaged (or external of .NET) profiling DLL to be loaded into each ",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8352,9 +8134,8 @@
       "name": "KernelCallbackTable",
       "description": "Adversaries may abuse the <code>KernelCallbackTable</code> of a process to hijack its execution flow in order to run their own payloads.(Citation: Lazarus APT January 2022)(Citation: FinFisher exposed ) The <code>KernelCallbackTable</code> can be found in the Process Environment ",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8367,9 +8148,8 @@
       "name": "AppDomainManager",
       "description": "Adversaries may execute their own malicious payloads by hijacking how the .NET `AppDomainManager` loads assemblies. The .NET framework uses the `AppDomainManager` class to create and manage one or more isolated runtime environments (called application domains) inside a process to",
       "tactics": [
-        "persistence",
-        "privilege-escalation",
-        "defense-evasion"
+        "stealth",
+        "execution"
       ],
       "is_sub": true,
       "platforms": [
@@ -8382,7 +8162,7 @@
       "name": "Modify Cloud Compute Infrastructure",
       "description": "An adversary may attempt to modify a cloud account's compute service infrastructure to evade defenses. A modification to the compute service infrastructure can include the creation, deletion, or modification of one or more components such as compute instances, virtual machines, a",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -8395,7 +8175,7 @@
       "name": "Create Snapshot",
       "description": "An adversary may create a snapshot or data backup within a cloud account to evade defenses. A snapshot is a point-in-time copy of an existing cloud compute component such as a virtual machine (VM), virtual hard drive, or volume. An adversary may leverage permissions to create a s",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -8408,7 +8188,7 @@
       "name": "Create Cloud Instance",
       "description": "An adversary may create a new instance or virtual machine (VM) within the compute service of a cloud account to evade defenses. Creating a new instance may allow an adversary to bypass firewall rules and permissions that exist on instances currently residing within an account. An",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -8421,7 +8201,7 @@
       "name": "Delete Cloud Instance",
       "description": "An adversary may delete a cloud instance after they have performed malicious activities in an attempt to evade detection and remove evidence of their presence. Deleting an instance or virtual machine can remove valuable forensic artifacts and other evidence of suspicious behavior",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -8434,7 +8214,7 @@
       "name": "Revert Cloud Instance",
       "description": "An adversary may revert changes made to a cloud instance after they have performed malicious activities in attempt to evade detection and remove evidence of their presence. In highly virtualized environments, such as cloud-based infrastructure, this may be accomplished by restori",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -8447,7 +8227,7 @@
       "name": "Modify Cloud Compute Configurations",
       "description": "Adversaries may modify settings that directly affect the size, locations, and resources available to cloud compute infrastructure in order to evade defenses. These settings may include service quotas, subscription associations, tenant-wide policies, or other configurations that i",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -8965,7 +8745,7 @@
       "id": "T1588.007",
       "url": "https://attack.mitre.org/techniques/T1588/007",
       "name": "Artificial Intelligence",
-      "description": "Adversaries may obtain access to generative artificial intelligence tools, such as large language models (LLMs), to aid various techniques during targeting. These tools may be used to inform, bolster, and enable a variety of malicious tasks, including conducting [Reconnaissance](",
+      "description": "Adversaries may obtain access to generative artificial intelligence (AI) tools, such as large language models (LLMs), to aid various techniques during targeting. These tools may be used to inform, bolster, and enable a variety of malicious tasks, including creating scripts, assis",
       "tactics": [
         "resource-development"
       ],
@@ -9017,7 +8797,7 @@
       "id": "T1589.003",
       "url": "https://attack.mitre.org/techniques/T1589/003",
       "name": "Employee Names",
-      "description": "Adversaries may gather employee names that can be used during targeting. Employee names be used to derive email addresses as well as to help guide other reconnaissance efforts and/or craft more-believable lures. Adversaries may easily gather employee names, since they may be read",
+      "description": "Adversaries may gather employee names that can be used during targeting. Employee names can be used to derive email addresses as well as to help guide other reconnaissance efforts and/or craft more-believable lures. Adversaries may easily gather employee names, since they may be ",
       "tactics": [
         "reconnaissance"
       ],
@@ -9251,7 +9031,7 @@
       "id": "T1593",
       "url": "https://attack.mitre.org/techniques/T1593",
       "name": "Search Open Websites/Domains",
-      "description": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting. Information about victims may be available in various online sites, such as social media, new sites, or those hosting information about business operat",
+      "description": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting. Information about victims may be available in various online sites, such as social media, news sites, or those hosting information about business opera",
       "tactics": [
         "reconnaissance"
       ],
@@ -9277,7 +9057,7 @@
       "id": "T1593.002",
       "url": "https://attack.mitre.org/techniques/T1593/002",
       "name": "Search Engines",
-      "description": "Adversaries may use search engines to collect information about victims that can be used during targeting. Search engine services typical crawl online sites to index context and may provide users with specialized syntax to search for specific keywords or specific types of content",
+      "description": "Adversaries may use search engines to collect information about victims that can be used during targeting. Search engine services typically crawl online sites to index content and may provide users with specialized syntax to search for specific keywords or specific types of conte",
       "tactics": [
         "reconnaissance"
       ],
@@ -9552,7 +9332,7 @@
       "name": "Network Boundary Bridging",
       "description": "Adversaries may bridge network boundaries by compromising perimeter network devices or internal devices responsible for network segmentation. Breaching these devices may enable an adversary to bypass restrictions on traffic routing that otherwise separate trusted and untrusted ne",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -9565,7 +9345,7 @@
       "name": "Network Address Translation Traversal",
       "description": "Adversaries may bridge network boundaries by modifying a network device’s Network Address Translation (NAT) configuration. Malicious modifications to NAT may enable an adversary to bypass restrictions on traffic routing that otherwise separate trusted and untrusted networks. Netw",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -9576,9 +9356,9 @@
       "id": "T1600",
       "url": "https://attack.mitre.org/techniques/T1600",
       "name": "Weaken Encryption",
-      "description": "Adversaries may compromise a network device’s encryption capability in order to bypass encryption that would otherwise protect data communications. (Citation: Cisco Synful Knock Evolution) Encryption can be used to protect transmitted network traffic to maintain its confidentiali",
+      "description": "Adversaries may compromise a network device’s encryption capability in order to bypass encryption that would otherwise protect data communications.(Citation: Cisco Synful Knock Evolution) Encryption can be used to protect transmitted network traffic to maintain its confidentialit",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -9591,7 +9371,7 @@
       "name": "Reduce Key Space",
       "description": "Adversaries may reduce the level of effort required to decrypt data transmitted over the network by reducing the cipher strength of encrypted communications.(Citation: Cisco Synful Knock Evolution) Adversaries can weaken the encryption software on a compromised network device by ",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -9604,7 +9384,7 @@
       "name": "Disable Crypto Hardware",
       "description": "Adversaries disable a network device’s dedicated hardware encryption, which may enable them to leverage weaknesses in software encryption in order to reduce the effort involved in collecting, manipulating, and exfiltrating transmitted data. Many network devices such as routers, s",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -9617,7 +9397,7 @@
       "name": "Modify System Image",
       "description": "Adversaries may make changes to the operating system of embedded network devices to weaken defenses and provide new capabilities for themselves. On such devices, the operating systems are typically monolithic and most of the device functionality and capabilities are contained wit",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -9628,9 +9408,9 @@
       "id": "T1601.001",
       "url": "https://attack.mitre.org/techniques/T1601/001",
       "name": "Patch System Image",
-      "description": "Adversaries may modify the operating system of a network device to introduce new capabilities or weaken existing defenses.(Citation: Killing the myth of Cisco IOS rootkits) (Citation: Killing IOS diversity myth) (Citation: Cisco IOS Shellcode) (Citation: Cisco IOS Forensics Devel",
+      "description": "Adversaries may modify the operating system of a network device to introduce new capabilities or weaken existing defenses.(Citation: Killing the myth of Cisco IOS rootkits)(Citation: Killing IOS diversity myth)(Citation: Cisco IOS Shellcode)(Citation: Cisco IOS Forensics Developm",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -9641,9 +9421,9 @@
       "id": "T1601.002",
       "url": "https://attack.mitre.org/techniques/T1601/002",
       "name": "Downgrade System Image",
-      "description": "Adversaries may install an older version of the operating system of a network device to weaken security. Older operating system versions on network devices often have weaker encryption ciphers and, in general, fewer/less updated defensive features. (Citation: Cisco Synful Knock E",
+      "description": "Adversaries may install an older version of the operating system of a network device to weaken security. Older operating system versions on network devices often have weaker encryption ciphers and, in general, fewer/less updated defensive features.(Citation: Cisco Synful Knock Ev",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": true,
       "platforms": [
@@ -9834,6 +9614,19 @@
       ]
     },
     {
+      "id": "T1608.007",
+      "url": "https://attack.mitre.org/techniques/T1608/007",
+      "name": "AI Result Poisoning",
+      "description": "Adversaries may manipulate publicly accessible web content to influence generative AI systems or AI-powered search engines into retrieving, citing, or recommending attacker-controlled information.(Citation: Digiday AI Result Poisoning)(Citation: Netcraft AI Summaries) Unlike trad",
+      "tactics": [
+        "resource-development"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "PRE"
+      ]
+    },
+    {
       "id": "T1609",
       "url": "https://attack.mitre.org/techniques/T1609",
       "name": "Container Administration Command",
@@ -9852,7 +9645,6 @@
       "name": "Deploy Container",
       "description": "Adversaries may deploy a container into an environment to facilitate execution or evade defenses. In some cases, adversaries may deploy a new container to execute processes associated with a particular image or deployment, such as processes that execute or download malware. In ot",
       "tactics": [
-        "defense-evasion",
         "execution"
       ],
       "is_sub": false,
@@ -9882,7 +9674,7 @@
       "name": "Build Image on Host",
       "description": "Adversaries may build a container image directly on a host to bypass defenses that monitor for the retrieval of malicious images from a public registry. A remote <code>build</code> request may be sent to the Docker API that includes a Dockerfile that pulls a vanilla base image, s",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -9965,7 +9757,7 @@
       "name": "Reflective Code Loading",
       "description": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads. Reflective loading involves allocating then executing payloads directly within the memory of the process, vice creating a thread or process backed by a file path on disk",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -9999,7 +9791,7 @@
       "name": "Debugger Evasion",
       "description": "Adversaries may employ various means to detect and avoid debuggers. Debuggers are typically used by defenders to trace and/or analyze the execution of potential malware payloads.(Citation: ProcessHacker Github) Debugger evasion may include changing behaviors based on the results ",
       "tactics": [
-        "defense-evasion",
+        "stealth",
         "discovery"
       ],
       "is_sub": false,
@@ -10015,7 +9807,7 @@
       "name": "Plist File Modification",
       "description": "Adversaries may modify property list files (plist files) to enable other malicious activity, while also potentially evading and bypassing system defenses. macOS applications use plist files, such as the <code>info.plist</code> file, to store properties and configuration settings ",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -10070,7 +9862,7 @@
       "id": "T1651",
       "url": "https://attack.mitre.org/techniques/T1651",
       "name": "Cloud Administration Command",
-      "description": "Adversaries may abuse cloud management services to execute commands within virtual machines. Resources such as AWS Systems Manager, Azure RunCommand, and Runbooks allow users to remotely run scripts in virtual machines by leveraging installed virtual machine agents. (Citation: AW",
+      "description": "Adversaries may abuse cloud management services to execute commands within virtual machines. Resources such as AWS Systems Manager, Azure RunCommand, and Runbooks allow users to remotely run scripts in virtual machines by leveraging installed virtual machine agents.(Citation: AWS",
       "tactics": [
         "execution"
       ],
@@ -10128,23 +9920,6 @@
       ]
     },
     {
-      "id": "T1656",
-      "url": "https://attack.mitre.org/techniques/T1656",
-      "name": "Impersonation",
-      "description": "Adversaries may impersonate a trusted person or organization in order to persuade and trick a target into performing some action on their behalf. For example, adversaries may communicate with victims (via [Phishing for Information](https://attack.mitre.org/techniques/T1598), [Phi",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": false,
-      "platforms": [
-        "Linux",
-        "macOS",
-        "Office Suite",
-        "SaaS",
-        "Windows"
-      ]
-    },
-    {
       "id": "T1657",
       "url": "https://attack.mitre.org/techniques/T1657",
       "name": "Financial Theft",
@@ -10189,9 +9964,9 @@
       "platforms": [
         "ESXi",
         "Linux",
+        "macOS",
         "Network Devices",
-        "Windows",
-        "macOS"
+        "Windows"
       ]
     },
     {
@@ -10200,7 +9975,7 @@
       "name": "Modify Cloud Resource Hierarchy",
       "description": "Adversaries may attempt to modify hierarchical structures in infrastructure-as-a-service (IaaS) environments in order to evade defenses. IaaS environments often group resources into a hierarchy, enabling improved resource management and application of policies to relevant groups.",
       "tactics": [
-        "defense-evasion"
+        "defense-impairment"
       ],
       "is_sub": false,
       "platforms": [
@@ -10269,22 +10044,6 @@
       ]
     },
     {
-      "id": "T1672",
-      "url": "https://attack.mitre.org/techniques/T1672",
-      "name": "Email Spoofing",
-      "description": "Adversaries may fake, or spoof, a sender’s identity by modifying the value of relevant email headers in order to establish contact with victims under false pretenses.(Citation: Proofpoint TA427 April 2024) In addition to actual email content, email headers (such as the FROM heade",
-      "tactics": [
-        "defense-evasion"
-      ],
-      "is_sub": false,
-      "platforms": [
-        "Office Suite",
-        "Windows",
-        "macOS",
-        "Linux"
-      ]
-    },
-    {
       "id": "T1673",
       "url": "https://attack.mitre.org/techniques/T1673",
       "name": "Virtual Machine Discovery",
@@ -10347,7 +10106,7 @@
       "name": "Delay Execution",
       "description": "Adversaries may employ various time-based methods to evade detection and analysis. These techniques often exploit system clocks, delays, or timing mechanisms to obscure malicious activity, blend in with benign activity, and avoid scrutiny. Adversaries can perform this behavior wi",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -10362,7 +10121,7 @@
       "name": "Selective Exclusion",
       "description": "Adversaries may intentionally exclude certain files, folders, directories, file types, or system components from encryption or tampering during a ransomware or malicious payload execution. Some file extensions that adversaries may avoid encrypting include `.dll`, `.exe`, and `.ln",
       "tactics": [
-        "defense-evasion"
+        "stealth"
       ],
       "is_sub": false,
       "platforms": [
@@ -10397,6 +10156,439 @@
       "is_sub": false,
       "platforms": [
         "PRE"
+      ]
+    },
+    {
+      "id": "T1682",
+      "url": "https://attack.mitre.org/techniques/T1682",
+      "name": "Query Public AI Services",
+      "description": "Adversaries may query publicly accessible artificial intelligence (AI) services, such as large language models (LLMs), to support targeting and operations. In addition to searching websites or databases directly (i.e., [Search Open Websites/Domains](https://attack.mitre.org/techn",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "PRE"
+      ]
+    },
+    {
+      "id": "T1683",
+      "url": "https://attack.mitre.org/techniques/T1683",
+      "name": "Generate Content",
+      "description": "Adversaries may create or generate content to support targeting and operations. This content may be used to establish personas, impersonate known individuals or organizations, and support [Social Engineering](https://attack.mitre.org/techniques/T1684), fraud, or influence activit",
+      "tactics": [
+        "resource-development"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "PRE"
+      ]
+    },
+    {
+      "id": "T1683.001",
+      "url": "https://attack.mitre.org/techniques/T1683/001",
+      "name": "Written Content",
+      "description": "Adversaries may create or tailor written materials to support targeting and malicious operations. Content may include phishing lures, fraudulent financial communications, fabricated job postings, fabricated employment credentials and documentation, decoy documents, social media p",
+      "tactics": [
+        "resource-development"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "PRE"
+      ]
+    },
+    {
+      "id": "T1683.002",
+      "url": "https://attack.mitre.org/techniques/T1683/002",
+      "name": "Audio-Visual Content",
+      "description": "Adversaries may create or manipulate audio, image, and video content to support targeting and malicious operations. Adversaries may also use synthetic voice recordings, real-time altered audio or video during live interactions, fabricated profile photos and identity documents, or",
+      "tactics": [
+        "resource-development"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "PRE"
+      ]
+    },
+    {
+      "id": "T1684",
+      "url": "https://attack.mitre.org/techniques/T1684",
+      "name": "Social Engineering",
+      "description": "Adversaries may use social engineering techniques to influence users to take actions that result in unauthorized access, approval of changes, disclosure of sensitive information, or execution of adversary-supplied instructions (i.e., introduction of malicious payloads or software",
+      "tactics": [
+        "stealth"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Office Suite",
+        "SaaS",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1684.001",
+      "url": "https://attack.mitre.org/techniques/T1684/001",
+      "name": "Impersonation",
+      "description": "Adversaries may impersonate a trusted person or organization in order to persuade and trick a target into performing some action on their behalf. For example, adversaries may communicate with victims (via [Phishing for Information](https://attack.mitre.org/techniques/T1598), [Phi",
+      "tactics": [
+        "stealth"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Office Suite",
+        "SaaS",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1684.002",
+      "url": "https://attack.mitre.org/techniques/T1684/002",
+      "name": "Email Spoofing",
+      "description": "Adversaries may fake, or spoof, a sender’s identity by modifying the value of relevant email headers in order to establish contact with victims under false pretenses.(Citation: Proofpoint TA427 April 2024) In addition to actual email content, email headers (such as the FROM heade",
+      "tactics": [
+        "stealth"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Office Suite",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1685",
+      "url": "https://attack.mitre.org/techniques/T1685",
+      "name": "Disable or Modify Tools",
+      "description": "Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities. This may incl",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "Containers",
+        "ESXi",
+        "IaaS",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1685.001",
+      "url": "https://attack.mitre.org/techniques/T1685/001",
+      "name": "Disable or Modify Windows Event Log",
+      "description": "Adversaries may disable or modify the Windows Event Log to limit data that can be leveraged for detections and audits. Windows Event Log records user and system activity such as login attempts and process creation.(Citation: EventLog_Core_Technologies) This data is used by securi",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1685.002",
+      "url": "https://attack.mitre.org/techniques/T1685/002",
+      "name": "Disable or Modify Cloud Log",
+      "description": "An adversary may disable or modify cloud logging capabilities and integrations to limit what data is collected on their activities and avoid detection. Cloud environments allow for collection and analysis of audit and application logs that provide insight into what activities a u",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "IaaS",
+        "SaaS",
+        "Identity Provider",
+        "Office Suite"
+      ]
+    },
+    {
+      "id": "T1685.003",
+      "url": "https://attack.mitre.org/techniques/T1685/003",
+      "name": "Modify or Spoof Tool UI",
+      "description": "Adversaries may spoof or manipulate security tool user interfaces (UIs) to falsely indicate tools are functioning normally and delay detection and response. Adversaries may present misleading or falsified security tool interfaces (UIs) that display normal or healthy status indica",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1685.004",
+      "url": "https://attack.mitre.org/techniques/T1685/004",
+      "name": "Disable or Modify Linux Audit System Log",
+      "description": "Adversaries may disable or modify the Linux Audit system to hide malicious activity and avoid detection. Linux admins use the Linux Audit system to track security-relevant information on a system. The Linux Audit system operates at the kernel-level and maintains event logs on app",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Linux"
+      ]
+    },
+    {
+      "id": "T1685.005",
+      "url": "https://attack.mitre.org/techniques/T1685/005",
+      "name": "Clear Windows Event Logs",
+      "description": "Adversaries may clear Windows Event Logs to hide the activity of an intrusion. Windows Event Logs are a record of a computer's alerts and notifications. There are three system-defined sources of events: System, Application, and Security, with five event types: Error, Warning, Inf",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1685.006",
+      "url": "https://attack.mitre.org/techniques/T1685/006",
+      "name": "Clear Linux or Mac System Logs",
+      "description": "Adversaries may clear system logs to hide evidence of an intrusion. macOS and Linux both keep track of system or user-initiated actions via system logs. The majority of native system logging is stored under the `/var/log/` directory. Subfolders in this directory categorize logs b",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Linux",
+        "macOS"
+      ]
+    },
+    {
+      "id": "T1685.007",
+      "url": "https://attack.mitre.org/techniques/T1685/007",
+      "name": "Impair Autonomous Defenses",
+      "description": "Adversaries may use methods like [Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698) to disrupt, disable, or otherwise impair autonomous defensive capabilities such as LLM-assisted processing of malware, artifacts, or activity.(Citation: Prompt Injection LLM-Po",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Windows",
+        "SaaS"
+      ]
+    },
+    {
+      "id": "T1686",
+      "url": "https://attack.mitre.org/techniques/T1686",
+      "name": "Disable or Modify System Firewall",
+      "description": "Adversaries may disable or modify host-based or network firewalls to impair defensive mechanisms and enable further action. Once an adversary has gathered sufficient privileges, they can tamper with firewall services, policies, or rule sets to remove restrictions on inbound or ou",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1686.001",
+      "url": "https://attack.mitre.org/techniques/T1686/001",
+      "name": "Cloud Firewall",
+      "description": "Adversaries may disable or modify a firewall within a cloud environment to bypass controls that limit access to cloud resources. Cloud environments typically utilize restrictive security groups and firewall rules that only allow network activity from trusted IP addresses via expe",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "IaaS"
+      ]
+    },
+    {
+      "id": "T1686.002",
+      "url": "https://attack.mitre.org/techniques/T1686/002",
+      "name": "Network Device Firewall",
+      "description": "Adversaries may disable network device-based firewall mechanisms entirely or add, delete, or modify particular rules in order to bypass controls limiting network usage. Adversaries may obtain access to devices such as routers, switches, or other perimeter/network devices and chan",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Network Devices"
+      ]
+    },
+    {
+      "id": "T1686.003",
+      "url": "https://attack.mitre.org/techniques/T1686/003",
+      "name": "Windows Host Firewall",
+      "description": "Adversaries may disable or modify the Windows host firewall to bypass controls limiting network usage. This can include disabling the Windows host firewall entirely, suppressing specific profiles (domain, private, public), or adding, deleting, and modifying firewall rules to allo",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1687",
+      "url": "https://attack.mitre.org/techniques/T1687",
+      "name": "Exploitation for Defense Impairment",
+      "description": "Adversaries may exploit vulnerabilities in security software, infrastructure, or defensive components to degrade, disable, or otherwise continue to impair their ability to prevent, detect, or respond to malicious activity. Adversaries may exploit a system or application vulnerabi",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "IaaS",
+        "Linux",
+        "macOS",
+        "SaaS",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1688",
+      "url": "https://attack.mitre.org/techniques/T1688",
+      "name": "Safe Mode Boot",
+      "description": "Adversaries may abuse Windows safe mode to disable endpoint defenses. Safe mode starts up the Windows operating system with a limited set of drivers and services. Third-party security software such as endpoint detection and response (EDR) tools may not start after booting Windows",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1689",
+      "url": "https://attack.mitre.org/techniques/T1689",
+      "name": "Downgrade Attack",
+      "description": "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls. Downgrade attacks typically take advantage of a system’s backward compatibility to force it into less secure modes of operation. Adve",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ]
+    },
+    {
+      "id": "T1690",
+      "url": "https://attack.mitre.org/techniques/T1690",
+      "name": "Prevent Command History Logging",
+      "description": "Adversaries may impair command history logging to hide commands they run on a compromised system. Various command interpreters keep track of the commands users type in their terminal so that users can retrace what they have done. On Linux and macOS, command history is tracked in ",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ]
+    },
+    {
+      "id": "T1696",
+      "url": "https://attack.mitre.org/techniques/T1696",
+      "name": "Anti-Automation Evasion",
+      "description": "Adversaries may employ various means to evade or complete automation checks. Automation checks distinguish human users from bot traffic and prevent bots from reaching the web pages protected by automation checks. For example, a user may be required to solve a CAPTCHA challenge be",
+      "tactics": [
+        "stealth"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "SaaS"
+      ]
+    },
+    {
+      "id": "T1696.001",
+      "url": "https://attack.mitre.org/techniques/T1696/001",
+      "name": "Automate CAPTCHA Completion",
+      "description": "Adversaries may attempt to use bots to successfully solve CAPTCHA challenges. CAPTCHA challenges are typically used by defenders to detect and prevent bot and spam traffic from accessing protected webpages. CAPTCHAs are automated tests often placed before login screens or form fi",
+      "tactics": [
+        "stealth"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "SaaS"
+      ]
+    },
+    {
+      "id": "T1696.002",
+      "url": "https://attack.mitre.org/techniques/T1696/002",
+      "name": "Avoid CAPTCHA",
+      "description": "Adversaries may avoid CAPTCHA challenges by mimicking human behavior. Automation tests, such as CAPTCHA, are typically used by defenders to detect and prevent bot and spam traffic from accessing protected webpages. CAPTCHAs are often placed before login screens or form fields. Tr",
+      "tactics": [
+        "stealth"
+      ],
+      "is_sub": true,
+      "platforms": [
+        "SaaS"
+      ]
+    },
+    {
+      "id": "T1697",
+      "url": "https://attack.mitre.org/techniques/T1697",
+      "name": "Steal Application Specific Passwords",
+      "description": "Adversaries may steal Application Specific Passwords (ASPs) to gain access to [Valid Accounts](https://attack.mitre.org/techniques/T1078), bypassing multifactor authentication (MFA) methods. ASPs are passwords typically used to give third-party applications or legacy devices (whi",
+      "tactics": [
+        "credential-access"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "Office Suite",
+        "Identity Provider",
+        "SaaS"
+      ]
+    },
+    {
+      "id": "T1698",
+      "url": "https://attack.mitre.org/techniques/T1698",
+      "name": "Indirect Prompt Injection",
+      "description": "Adversaries may deliver malicious prompts to an LLM indirectly by embedding the prompts in content that the adversary expects may be processed by an LLM.(Citation: NIST indirect prompt injection) These prompts can be included in web pages,(Citation: Palo Alto Indirect Prompt Inje",
+      "tactics": [
+        "execution"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "Windows",
+        "SaaS"
+      ]
+    },
+    {
+      "id": "T1699",
+      "url": "https://attack.mitre.org/techniques/T1699",
+      "name": "Direct Prompt Injection",
+      "description": "Adversaries may input malicious prompts directly into an LLM’s user interface.(Citation: NIST Direct Prompt Injection) The prompts can be designed to bypass safeguards, manipulate context, override previous instructions, or coerce the LLM into unauthorized behavior.(Citation: OWA",
+      "tactics": [
+        "execution"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "Windows",
+        "SaaS"
+      ]
+    },
+    {
+      "id": "T1700",
+      "url": "https://attack.mitre.org/techniques/T1700",
+      "name": "AI-Enabled Exfiltration",
+      "description": "Adversaries may utilize [Direct Prompt Injection](https://attack.mitre.org/techniques/T1699), [Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698) or other methods to instruct enterprise AI agents to exfiltrate data.(Citation: Prompt-Injection Exfil)(Citation: A",
+      "tactics": [
+        "exfiltration"
+      ],
+      "is_sub": false,
+      "platforms": [
+        "Windows",
+        "SaaS"
       ]
     }
   ]
