@@ -7,6 +7,8 @@ import {
   getNormalizedScores,
   getRatingLabel,
   cycleRating,
+  getDiagnosticity,
+  getSensitivity,
 } from '../achScoring';
 
 function ev(
@@ -181,6 +183,45 @@ describe('getNormalizedScores', () => {
       { e1: { h1: 'C', h2: 'C', h3: 'C' } },
     );
     expect(getNormalizedScores(m)).toEqual({ h1: 50, h2: 50, h3: 50 });
+  });
+});
+
+describe('getDiagnosticity', () => {
+  it('flags rows with the same explicit rating across hypotheses', () => {
+    const m = matrix([hy('h1'), hy('h2'), hy('h3')], [ev('same'), ev('mixed')], {
+      same: { h1: 'C', h2: 'C', h3: 'C' },
+      mixed: { h1: 'C', h2: 'I', h3: 'C' },
+    });
+    expect(getDiagnosticity(m)).toEqual([
+      { evidenceId: 'same', distinctRatings: 1, nonDiagnostic: true },
+      { evidenceId: 'mixed', distinctRatings: 2, nonDiagnostic: false },
+    ]);
+  });
+
+  it('returns no results for fewer than two hypotheses or empty matrices', () => {
+    expect(getDiagnosticity(matrix([hy('h1')], [ev('e1')]))).toEqual([]);
+    expect(getDiagnosticity(matrix([], []))).toEqual([]);
+  });
+});
+
+describe('getSensitivity', () => {
+  it('reports the single item whose removal changes the preferred hypothesis and score margin', () => {
+    const m = matrix([hy('h1'), hy('h2')], [ev('critical'), ev('other')], {
+      critical: { h1: 'I', h2: 'C' },
+      other: { h1: 'C', h2: 'N' },
+    });
+    expect(findPreferredHypothesis(m)).toBe('h2');
+    expect(getSensitivity(m)).toEqual({ criticalEvidenceIds: ['critical'], margin: 2 });
+  });
+
+  it('reports zero margin for tied scores and empty results for empty or single-hypothesis matrices', () => {
+    expect(getSensitivity(matrix([hy('h1'), hy('h2')], []))).toEqual({
+      criticalEvidenceIds: [], margin: 0,
+    });
+    expect(getSensitivity(matrix([], []))).toEqual({ criticalEvidenceIds: [], margin: null });
+    expect(getSensitivity(matrix([hy('h1')], [ev('e1')]))).toEqual({
+      criticalEvidenceIds: [], margin: null,
+    });
   });
 });
 

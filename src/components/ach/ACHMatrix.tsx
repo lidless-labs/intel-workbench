@@ -16,6 +16,8 @@ import {
   getNormalizedScores,
   cycleRating,
   getRatingLabel,
+  getDiagnosticity,
+  getSensitivity,
 } from '../../utils/achScoring';
 import { ACHScoreBar } from './ACHScoreBar';
 import { ProbabilityBandPicker } from './ProbabilityBandPicker';
@@ -120,6 +122,14 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
   const preferredId = useMemo(
     () => findPreferredHypothesis(matrix),
     [matrix.ratings, matrix.evidence, matrix.hypotheses]
+  );
+  const diagnosticity = useMemo(
+    () => getDiagnosticity(matrix),
+    [matrix.ratings, matrix.evidence, matrix.hypotheses],
+  );
+  const sensitivity = useMemo(
+    () => getSensitivity(matrix),
+    [matrix.ratings, matrix.evidence, matrix.hypotheses],
   );
 
   const handleCycleRating = useCallback(
@@ -261,6 +271,12 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
               Preferred: {matrix.hypotheses.find((h) => h.id === preferredId)?.name}
             </span>
           </div>
+        )}
+        {sensitivity.margin !== null && (
+          <span className="text-xs font-mono" style={{ color: 'var(--iw-text-muted)' }}
+            aria-label={`Score margin between the two leading hypotheses: ${sensitivity.margin}`}>
+            Top score margin: {sensitivity.margin}
+          </span>
         )}
       </div>
 
@@ -495,6 +511,22 @@ export function ACHMatrix({ projectId, matrix }: ACHMatrixProps) {
                         </p>
                       )}
                       <p className="text-xxs font-mono mt-1" style={{color: "var(--iw-text-muted)"}}>{e.source}</p>
+                      <div className="flex flex-wrap gap-1 mt-1" aria-label={`Evidence checks for ${e.description}`}>
+                        {diagnosticity.find((item) => item.evidenceId === e.id)?.nonDiagnostic && (
+                          <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-xxs text-amber-400"
+                            aria-label="Non-diagnostic evidence: all rated hypotheses have the same rating"
+                            title="Non-diagnostic: all rated hypotheses have the same rating.">
+                            Non-diagnostic
+                          </span>
+                        )}
+                        {sensitivity.criticalEvidenceIds.includes(e.id) && (
+                          <span className="rounded border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-xxs text-red-400"
+                            aria-label="Critical evidence: removing this item changes the preferred hypothesis"
+                            title="Critical evidence: removing this item changes the preferred hypothesis.">
+                            Critical
+                          </span>
+                        )}
+                      </div>
                       {e.attackTechniques && e.attackTechniques.length > 0 && (
                         <div className="mt-1.5">
                           <TechniqueChips

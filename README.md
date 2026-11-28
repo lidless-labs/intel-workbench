@@ -216,6 +216,13 @@ where:
 
 Lower (more negative) scores indicate stronger support. The hypothesis with the lowest score is flagged as **preferred**.
 
+ACH also checks **diagnosticity** and **sensitivity**. Evidence with the same explicit rating
+across all rated hypotheses is marked non-diagnostic because it does not distinguish among them.
+Sensitivity removes each evidence item in turn and marks items whose removal changes the preferred
+hypothesis. The matrix displays the score margin between the two leading hypotheses; a small margin
+or critical item signals that the conclusion depends on a narrow scoring difference or evidence item.
+Markdown exports include these checks.
+
 ---
 
 ## License

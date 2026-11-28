@@ -10,7 +10,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useProjectStore } from '../store/useProjectStore';
-import { calculateAllScores, findPreferredHypothesis } from '../utils/achScoring';
+import { calculateAllScores, findPreferredHypothesis, getDiagnosticity, getSensitivity } from '../utils/achScoring';
 import { formatBandWithRange } from '../utils/icd203';
 import { useBasePath } from '../utils/useBasePath';
 
@@ -71,6 +71,8 @@ export function ExportPage() {
 
       const scores = calculateAllScores(matrix);
       const preferredId = findPreferredHypothesis(matrix);
+      const diagnosticity = getDiagnosticity(matrix);
+      const sensitivity = getSensitivity(matrix);
 
       const hNames = matrix.hypotheses.map((h) => escapeCell(h.name));
       lines.push(`| Evidence | Source | Cred. | ${hNames.join(' | ')} |`);
@@ -106,6 +108,18 @@ export function ExportPage() {
           lines.push(`  - **ATT&CK:** ${h.attackTechniques.join(', ')}`);
         }
       }
+      lines.push('');
+
+      lines.push('### Diagnosticity and sensitivity');
+      lines.push('');
+      const nonDiagnostic = diagnosticity.filter((item) => item.nonDiagnostic);
+      lines.push(`- **Non-diagnostic evidence:** ${nonDiagnostic.length
+        ? nonDiagnostic.map((item) => escapeCell(matrix.evidence.find((e) => e.id === item.evidenceId)?.description ?? item.evidenceId)).join('; ')
+        : 'None identified'}`);
+      lines.push(`- **Margin between the top two hypotheses:** ${sensitivity.margin === null ? 'Not available (fewer than two hypotheses)' : sensitivity.margin}`);
+      lines.push(`- **Critical evidence:** ${sensitivity.criticalEvidenceIds.length
+        ? sensitivity.criticalEvidenceIds.map((id) => escapeCell(matrix.evidence.find((e) => e.id === id)?.description ?? id)).join('; ')
+        : 'None identified'}`);
       lines.push('');
 
       const evidenceWithTechniques = matrix.evidence.filter(
