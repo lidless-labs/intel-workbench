@@ -31,7 +31,7 @@ Intel Workbench is an interactive Analysis of Competing Hypotheses (ACH) tool th
 
 ## What it does
 
-Intel Workbench is an offline-first browser workbench for cyber threat intelligence analysis. It gives analysts a structured ACH matrix, MITRE ATT&CK evidence tagging, cognitive-bias review, ICD 203 estimative language, and JSON or Markdown export in one local React app. Project state persists in browser storage under `intel-workbench-projects`; no backend is required.
+Intel Workbench is an offline-first browser workbench for cyber threat intelligence analysis. It gives analysts a structured ACH matrix, MITRE ATT&CK evidence tagging, cognitive-bias review, ICD 203 estimative language, IOC extraction, Diamond Model event mapping, and JSON or Markdown export in one local React app. Project, IOC, and Diamond Model state persist in browser storage under `intel-workbench-projects`, `intel-workbench-ioc`, and `intel-workbench-diamond`. No backend is required.
 
 Keywords: cyber threat intelligence, structured analytic techniques, Analysis of Competing Hypotheses, MITRE ATT&CK, ICD 203, cognitive bias, offline browser app.
 
@@ -41,7 +41,7 @@ Keywords: cyber threat intelligence, structured analytic techniques, Analysis of
 
 ### Prerequisites
 
-- **Node.js** ≥ 18
+- **Node.js** ≥ 20.19 or ≥ 22.12
 - **npm** ≥ 9
 
 ### Install & Run
@@ -53,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Vite serves the app at its default local address.
 
 ### Build for Production
 
@@ -76,13 +76,19 @@ CI runs typecheck + tests + production build on every push (`.github/workflows/c
 
 ## Features
 
+- **Projects (Home)** : Create and organize projects, ACH matrices, and bias checklists
 - **ACH Matrix** : Interactive evidence-vs-hypothesis grid with consistency ratings (C/I/N/NA), weighted scoring, and automatic preferred-hypothesis identification
+- **Bias Checklist** : Review cognitive biases and track mitigation notes for each project
+- **IOC Extractor** : Extract IPv4, IPv6, domains, URLs, email addresses, MD5/SHA1/SHA256 hashes, and CVE IDs from text. Recognize and normalize defanged indicators
+- **Diamond Model** : Map intrusion events across Adversary, Capability, Infrastructure, and Victim vertices, with event metadata for timestamp, kill chain phase, confidence, and source reliability
+- **Export** : Export projects as JSON or Markdown, import project JSON, and import evidence-record envelopes into a project
+- **Docs** : Read the in-app guide to ACH, scoring, biases, and keyboard shortcuts
 - **MITRE ATT&CK Tagging** : Tag evidence and hypotheses with techniques from the Enterprise ATT&CK matrix (706 techniques, 15 tactics, ATT&CK v20.1). Searchable by ID, name, or tactic. Vendored locally so the workbench stays offline-first
 - **Cognitive Bias Checklist** : Heuer & Pherson taxonomy with 12 biases across Cognitive, Analytical, and Social categories; track mitigation notes per bias
 - **Score Visualization** : Real-time normalized score bars showing hypothesis support levels with color-coded confidence indicators
 - **ICD 203 Estimative Language** : Pick a likelihood band ("almost no chance" through "almost certainly") with the canonical 1-5%/5-20%/.../95-99% ranges per ODNI Analytic Standards; the preferred hypothesis displays a probability ribbon on the matrix and in Markdown exports
 - **Evidence Weighting** : Credibility and relevance ratings (High/Medium/Low) that feed into weighted inconsistency scores
-- **Export & Import** : Full JSON export/import for backup and sharing; Markdown export for report generation (includes ATT&CK technique IDs)
+- **Evidence-record Import** : Import evidence-record envelopes into an existing project and selected matrix, or create a matrix from the imported subject
 - **Analyst's Desk Interface** : A focused, light workspace shared across projects, matrices, bias review, and exports
 - **In-App Guided Tour** : First-visit walkthrough powered by driver.js highlighting every major feature
 - **Built-In Documentation** : Comprehensive help page covering ACH methodology, scoring, bias awareness, and keyboard shortcuts
@@ -98,13 +104,13 @@ Intel Workbench is a **single-page React application** with no backend dependenc
 ```
 Browser
   └─ React 18 (SPA, React Router v6)
-       ├─ Zustand Store  persist middleware  localStorage
+       ├─ Zustand Stores  persist middleware  localStorage
        ├─ ThemeContext (Analyst's Desk color tokens)
-       ├─ Pages: Home / ACH / Bias / Export / Docs
+       ├─ Pages: Home / ACH / Bias / IOC / Diamond / Export / Docs
        └─ Analyst's Desk Layout (lazy-loaded)
 ```
 
-- **State Management:** Zustand with `persist` middleware writes to `localStorage` under the key `intel-workbench-projects`
+- **State Management:** Zustand with `persist` middleware writes to `localStorage` under `intel-workbench-projects` (projects), `intel-workbench-ioc` (IOC extraction state), and `intel-workbench-diamond` (Diamond Model events)
 - **Routing:** React Router v6 routes the workbench pages through one Analyst's Desk layout
 - **Theming:** `ThemeContext` provides the layout's color tokens; components read them via `useTheme()`
 - **Code Splitting:** The Analyst's Desk layout is loaded with `React.lazy()`
@@ -141,36 +147,49 @@ intel-workbench/
     ├── main.tsx               # React root
     ├── App.tsx                # Lazy-loads the Analyst's Desk layout
     ├── index.css              # Tailwind layers + component classes
+    ├── routes.tsx             # Application routes and navigation labels
     ├── components/
     │   ├── ach/
-    │   │   ├── ACHMatrix.tsx  # Interactive hypothesis matrix
-    │   │   └── ACHScoreBar.tsx
+    │   ├── attack/
     │   ├── bias/
-    │   │   └── BiasChecklist.tsx
+    │   ├── diamond/
+    │   ├── ioc/
     │   ├── layout/
-    │   │   ├── AnalystDeskLayout.tsx # Main application layout
-    │   │   ├── AppShell.tsx   # Unused legacy sidebar layout
-    │   │   └── themeStyle.ts  # Unused theme CSS variable helper
     │   └── GuidedTour.tsx     # driver.js onboarding tour
     ├── contexts/
-    │   └── ThemeContext.tsx    # Theme color provider
+    │   └── ThemeContext.tsx   # Theme color provider
     ├── data/
+    │   ├── __tests__/
+    │   ├── attack-enterprise.json
+    │   ├── attack.ts          # ATT&CK techniques and tactic data
     │   ├── biasData.ts        # Cognitive bias catalog
-    │   └── sampleProject.ts   # Sandworm sample data
+    │   └── sampleProject.ts   # Sample analysis data
     ├── pages/
-    │   ├── HomePage.tsx       # Project list & creation
-    │   ├── ACHPage.tsx        # Matrix workspace
-    │   ├── BiasPage.tsx       # Bias review
-    │   ├── ExportPage.tsx     # JSON/Markdown export
-    │   └── DocsPage.tsx       # In-app help & documentation
+    │   ├── ACHPage.tsx
+    │   ├── BiasPage.tsx
+    │   ├── DiamondPage.tsx
+    │   ├── DocsPage.tsx
+    │   ├── ExportPage.tsx
+    │   ├── HomePage.tsx
+    │   └── IOCPage.tsx
     ├── store/
-    │   └── useProjectStore.ts # Zustand store (persisted)
+    │   ├── __tests__/
+    │   ├── migrations.ts
+    │   ├── useDiamondStore.ts
+    │   ├── useIOCStore.ts
+    │   └── useProjectStore.ts
     ├── types/
     │   └── index.ts           # TypeScript interfaces
-    ├── utils/
-    │   ├── achScoring.ts      # Scoring algorithms
-    │   ├── id.ts              # ID generator
-    │   └── useBasePath.ts     # Navigation base-path helper
+    └── utils/
+        ├── __tests__/
+        ├── achScoring.ts
+        ├── attackExport.ts
+        ├── clipboard.ts
+        ├── evidenceRecord.ts
+        ├── icd203.ts
+        ├── id.ts
+        ├── ioc.ts
+        └── useBasePath.ts
 ```
 
 ---
