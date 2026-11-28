@@ -63,7 +63,7 @@ export function TechniqueSelector({
       });
     }
     if (!q && !activeTactic) {
-      // Default: don't dump all 691 — show top techniques alphabetically by ID, no subs
+      // Default: don't dump the full technique list; show top techniques by ID, no subs
       pool = pool.filter((t) => !t.is_sub);
     }
     return pool.slice(0, maxResults);
@@ -90,6 +90,10 @@ export function TechniqueSelector({
       <label className="block text-xs font-medium" style={{ color: 'var(--iw-text-muted)' }}>
         {label}
       </label>
+
+      {dataset && (
+        <p className="text-xxs" style={{ color: 'var(--iw-text-muted)' }}>ATT&amp;CK v{dataset.attackVersion}</p>
+      )}
 
       {value.length > 0 && (
         <TechniqueChips ids={value} onRemove={remove} size="sm" />

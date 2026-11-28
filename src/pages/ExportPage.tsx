@@ -13,6 +13,7 @@ import { useProjectStore } from '../store/useProjectStore';
 import { calculateAllScores, findPreferredHypothesis } from '../utils/achScoring';
 import { formatBandWithRange } from '../utils/icd203';
 import { useBasePath } from '../utils/useBasePath';
+import { formatAttackMarkdown } from '../utils/attackExport';
 
 export function ExportPage() {
   const store = useProjectStore();
@@ -103,7 +104,7 @@ export function ExportPage() {
           lines.push(`  - **ICD 203 likelihood:** ${formatBandWithRange(h.probabilityBand)}${ribbon}`);
         }
         if (h.attackTechniques && h.attackTechniques.length > 0) {
-          lines.push(`  - **ATT&CK:** ${h.attackTechniques.join(', ')}`);
+          lines.push(`  - **ATT&CK:** ${formatAttackMarkdown(h.attackTechniques)}`);
         }
       }
       lines.push('');
@@ -116,7 +117,7 @@ export function ExportPage() {
         lines.push('');
         for (const e of evidenceWithTechniques) {
           const desc = escapeCell(e.description).substring(0, 60);
-          lines.push(`- *${desc}* — ${e.attackTechniques!.join(', ')}`);
+          lines.push(`- *${desc}* — ${formatAttackMarkdown(e.attackTechniques!)}`);
         }
         lines.push('');
       }

@@ -2,7 +2,8 @@
  * MITRE ATT&CK Enterprise dataset (slimmed).
  *
  * Vendored at build time so the workbench stays offline-first. The source bundle
- * is `mitre/cti` `enterprise-attack/enterprise-attack.json`; we keep only the
+ * is `mitre-attack/attack-stix-data` `enterprise-attack/enterprise-attack.json`;
+ * we keep only the
  * fields the workbench needs (id, name, tactics, description, platforms, url).
  *
  * The dataset is loaded lazily on first use to keep the initial bundle small.
@@ -26,6 +27,7 @@ export interface AttackTechnique {
 
 export interface AttackDataset {
   domain: 'enterprise-attack';
+  attackVersion: string;
   fetched: string;
   tactics: AttackTactic[];
   techniques: AttackTechnique[];

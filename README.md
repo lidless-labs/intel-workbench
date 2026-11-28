@@ -77,7 +77,7 @@ CI runs typecheck + tests + production build on every push (`.github/workflows/c
 ## Features
 
 - **ACH Matrix** : Interactive evidence-vs-hypothesis grid with consistency ratings (C/I/N/NA), weighted scoring, and automatic preferred-hypothesis identification
-- **MITRE ATT&CK Tagging** : Tag evidence and hypotheses with techniques from the Enterprise ATT&CK matrix (691 techniques, 14 tactics). Searchable by ID, name, or tactic. Vendored locally so the workbench stays offline-first
+- **MITRE ATT&CK Tagging** : Tag evidence and hypotheses with techniques from the Enterprise ATT&CK matrix (706 techniques, 15 tactics, ATT&CK v20.1). Searchable by ID, name, or tactic. Vendored locally so the workbench stays offline-first
 - **Cognitive Bias Checklist** : Heuer & Pherson taxonomy with 12 biases across Cognitive, Analytical, and Social categories; track mitigation notes per bias
 - **Score Visualization** : Real-time normalized score bars showing hypothesis support levels with color-coded confidence indicators
 - **ICD 203 Estimative Language** : Pick a likelihood band ("almost no chance" through "almost certainly") with the canonical 1-5%/5-20%/.../95-99% ranges per ODNI Analytic Standards; the preferred hypothesis displays a probability ribbon on the matrix and in Markdown exports
@@ -182,11 +182,10 @@ Tag evidence and hypotheses with techniques from the **MITRE ATT&CK Enterprise**
 
 ![ATT&CK technique tagger](docs/screenshots/attack-tagger.png)
 
-The full ATT&CK Enterprise dataset (691 techniques, 14 tactics) is vendored at `src/data/attack-enterprise.json` and lazy-loaded so the initial bundle stays small. To refresh after a new ATT&CK release:
+The ATT&CK Enterprise v20.1 dataset (706 active techniques, 15 tactics) is vendored at `src/data/attack-enterprise.json` and lazy-loaded so the initial bundle stays small. Its version comes from the source bundle's `x-mitre-collection` object, and tactic order follows the Enterprise matrix. Refresh it from the maintained [`mitre-attack/attack-stix-data`](https://github.com/mitre-attack/attack-stix-data) source with:
 
 ```bash
-curl -sL https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json \
-  | jq -f scripts/slim-attack.jq > src/data/attack-enterprise.json
+scripts/refresh-attack.sh
 ```
 
 ---
