@@ -4,12 +4,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="$ROOT/src/data/attack-enterprise.json"
 SOURCE_URL="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json"
-DOWNLOAD="$(mktemp)"
-OUTPUT="$(mktemp "${TARGET}.XXXXXX")"
+DOWNLOAD=""
+OUTPUT=""
 cleanup() {
   rm -f "$DOWNLOAD" "$OUTPUT"
 }
 trap cleanup EXIT
+DOWNLOAD="$(mktemp)"
+OUTPUT="$(mktemp "${TARGET}.XXXXXX")"
 
 curl --fail --silent --show-error --location --retry 3 --max-time 300 "$SOURCE_URL" --output "$DOWNLOAD"
 jq -f "$ROOT/scripts/slim-attack.jq" "$DOWNLOAD" > "$OUTPUT"

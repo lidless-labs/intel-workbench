@@ -1,7 +1,7 @@
 {
   "domain": "enterprise-attack",
   "attackVersion": "20.1",
-  "fetched": "2026-11-28",
+  "fetched": "2026-11-05",
   "tactics": [
     {
       "shortname": "reconnaissance",

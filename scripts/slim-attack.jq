@@ -36,7 +36,8 @@
 {
   domain: "enterprise-attack",
   attackVersion: ([.objects[] | select(.type == "x-mitre-collection" and .name == "Enterprise ATT&CK")][0].x_mitre_version),
-  fetched: (now | strftime("%Y-%m-%d")),
+  fetched: (([.objects[] | select(.type == "x-mitre-collection" and .name == "Enterprise ATT&CK")][0].modified // "") as $modified
+    | if ($modified | type) == "string" and ($modified | length) >= 10 then $modified[0:10] else (now | strftime("%Y-%m-%d")) end),
   tactics: $tactics,
   techniques: $techs
 }
