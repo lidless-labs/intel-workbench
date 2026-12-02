@@ -48,9 +48,11 @@ Import evidence on the Export page by pasting JSON or choosing a file. Review an
 flowchart LR
     A["Evidence-record v1 JSON"] --> B["Validate envelope and records"]
     B --> C["Append evidence to selected or new ACH matrix"]
-    C --> D["Rate evidence against hypotheses"]
-    D --> E["Compute scores, ties, and sensitivity"]
-    E --> F["Markdown assessment"]
+    C -->|Existing matrix| D["Rate evidence against hypotheses"]
+    C -->|New matrix| E["Add hypotheses, then rate evidence"]
+    D --> F["Compute scores, ties, and sensitivity"]
+    E --> F
+    F --> G["Markdown assessment"]
 ```
 
 The [evidence parser](src/utils/evidenceRecord.ts) validates the input before the [project store](src/store/useProjectStore.ts) adds rows. The [ACH matrix](src/components/ach/ACHMatrix.tsx) and [Export page](src/pages/ExportPage.tsx) use the same [scoring functions](src/utils/achScoring.ts).
