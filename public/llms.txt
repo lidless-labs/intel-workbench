@@ -1,0 +1,21 @@
+# Intel Workbench
+
+> Offline-first browser workbench for Analysis of Competing Hypotheses (ACH), MITRE ATT&CK tagging, cognitive bias review, and ICD 203 confidence scoring.
+
+- Lidless Labs page: https://lidless.dev/intel-workbench
+- GitHub: https://github.com/lidless-labs/intel-workbench
+- License: MIT
+- Organization: [Lidless Labs](https://lidless.dev)
+
+## What Intel Workbench does
+
+Intel Workbench runs structured analytic techniques locally in your browser with localStorage persistence and zero backend calls. Build ACH matrices, score evidence consistency against competing hypotheses, tag MITRE ATT&CK techniques from a vendored dataset, run bias checklists, and export Markdown or JSON reports.
+
+## Run locally
+
+```bash
+git clone https://github.com/lidless-labs/intel-workbench.git
+cd intel-workbench
+npm install
+npm run dev
+```
