@@ -57,6 +57,36 @@ flowchart LR
 
 The [evidence parser](src/utils/evidenceRecord.ts) validates the input before the [project store](src/store/useProjectStore.ts) adds rows. The [ACH matrix](src/components/ach/ACHMatrix.tsx) and [Export page](src/pages/ExportPage.tsx) use the same [scoring functions](src/utils/achScoring.ts).
 
+## Why not spreadsheets or legacy PARC ACH 2.0?
+
+| Tool | Browser-native & offline | Vendored MITRE ATT&CK & ICD 203 | Diagnosticity & bias checks |
+| --- | --- | --- | --- |
+| **Intel Workbench** | Yes (React SPA, `localStorage`, zero backend) | Yes (built-in Enterprise ATT&CK + ICD 203 confidence) | Flags non-diagnostic evidence, sensitivity, and cognitive bias checklists |
+| Excel / Google Sheets | Manual template setup | Manual copy-paste | None built-in |
+| Legacy PARC ACH 2.0 | Discontinued desktop Java/Windows app | No ATT&CK or Diamond Model | Basic matrix only |
+
+Use a spreadsheet if you only need a quick pros-and-cons list. Use Intel Workbench when you run real Analysis of Competing Hypotheses (ACH), Diamond Model, or IOC attribution workflows and want sensitivity analysis, vendored ATT&CK tagging, and Markdown/JSON export with zero data leaving your browser.
+
+## FAQ
+
+**Does Intel Workbench send my hypotheses or evidence to a cloud server?**
+No. It is an offline-first browser app using `localStorage` with zero external API calls.
+
+**Which analytic frameworks are included?**
+Analysis of Competing Hypotheses (ACH) with diagnosticity and sensitivity flags, Diamond Model views, ICD 203 confidence calibration, cognitive bias review checklists, and vendored MITRE ATT&CK tagging.
+
+**Can I export matrices for reports or version control?**
+Yes. Export structured JSON for backup/import or clean Markdown reports for briefings.
+
+## Part of Lidless Labs
+
+`intel-workbench` is maintained by [Lidless Labs](https://lidless.dev) ([GitHub](https://github.com/lidless-labs)). Related CTI and OSINT tools:
+
+- [cyberbrief](https://github.com/lidless-labs/cyberbrief) - self-hosted AI threat-intel BLUF briefings with ATT&CK mapping
+- [mitre-mcp](https://github.com/lidless-labs/mitre-mcp) - local MITRE ATT&CK MCP server and CLI
+- [maltego-mcp](https://github.com/lidless-labs/maltego-mcp) - Maltego `.mtgx` graph authoring and OSINT lookups over MCP
+- [vervet](https://github.com/lidless-labs/vervet) - Zeek and Suricata threat hunting with per-host risk scoring
+
 ## Development
 
 ```sh
